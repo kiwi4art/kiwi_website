@@ -425,39 +425,39 @@
                                 <div class="template-cafe-nav">
                                     <div class="template-brand">
                                         <img src="{{ asset('assets/img/kiwi-logo-2026.png') }}" alt="Kiwi4Art logo" loading="lazy">
-                                        <strong>Kiwi4Art Cafe</strong>
+                                        <strong>Saffron & Sage</strong>
                                     </div>
                                     <span>Reserve</span>
                                 </div>
                                 <div class="template-cafe-copy">
-                                    <span>Fresh Daily</span>
-                                    <h3>Warm cafe website with menu highlights</h3>
+                                    <span>Glass Dining</span>
+                                    <h3>Menu, booking, and pre-order flow</h3>
                                 </div>
                             </div>
                             <div class="template-menu-panel">
                                 <div class="template-menu-item">
-                                    <i class="bi bi-cup-hot"></i>
-                                    <span>Signature Coffee</span>
-                                    <strong>$12</strong>
+                                    <i class="bi bi-stars"></i>
+                                    <span>Saffron Sea Bass</span>
+                                    <strong>AED 112</strong>
                                 </div>
                                 <div class="template-menu-item">
-                                    <i class="bi bi-egg-fried"></i>
-                                    <span>Brunch Plate</span>
-                                    <strong>$18</strong>
+                                    <i class="bi bi-calendar2-check"></i>
+                                    <span>Table + Pre-order</span>
+                                    <strong>8 PM</strong>
                                 </div>
                                 <div class="template-menu-item">
-                                    <i class="bi bi-cake2"></i>
-                                    <span>Sweet Pastry</span>
-                                    <strong>$9</strong>
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Admin Dashboard</span>
+                                    <strong>Live</strong>
                                 </div>
                             </div>
                         </div>
                         <div class="template-card-body">
                             <span class="template-type">Restaurant / Cafe</span>
                             <h3>Restaurant Menu & Booking</h3>
-                            <p>Hero image space, menu sections, reservation prompt, opening-hours content, and warm brand styling.</p>
-                            <a href="#contact" class="template-action">
-                                Request this template
+                            <p>Glassmorphism restaurant demo with menu search, cart, ordering, table booking, pre-order, tracking, and admin preview.</p>
+                            <a href="{{ route('templates.restaurant') }}" class="template-action">
+                                Open live demo
                                 <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>

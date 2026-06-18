@@ -1781,8 +1781,9 @@ section,
     grid-template-rows: 1fr auto;
     gap: 16px;
     background:
-        linear-gradient(135deg, rgba(5, 11, 31, 0.08), rgba(230, 108, 77, 0.16)),
-        #fffaf4;
+        linear-gradient(135deg, rgba(103, 232, 249, 0.2), transparent 38%),
+        linear-gradient(235deg, rgba(242, 85, 114, 0.24), transparent 42%),
+        #0d1424;
 }
 
 .template-browser-bar {
@@ -1957,11 +1958,14 @@ section,
     justify-content: space-between;
     min-height: 208px;
     padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 8px;
     background:
-        linear-gradient(135deg, rgba(5, 11, 31, 0.82), rgba(80, 51, 38, 0.52)),
-        url("../img/background.webp") center/cover;
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07)),
+        rgba(255, 255, 255, 0.08);
     color: #ffffff;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 }
 
 .template-cafe-nav span {
@@ -2001,14 +2005,16 @@ section,
     gap: 12px;
     min-height: 48px;
     padding: 12px 14px;
-    border: 1px solid rgba(5, 11, 31, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.86);
-    color: #202632;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .template-menu-item i {
-    color: #e66c4d;
+    color: #ffbe5c;
     font-size: 18px;
 }
 
@@ -2021,7 +2027,7 @@ section,
 }
 
 .template-menu-item strong {
-    color: #7a921f;
+    color: #b0d135;
     font-size: 13px;
 }
 

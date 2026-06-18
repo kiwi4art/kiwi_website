@@ -158,3 +158,38 @@ Route::get('/templates/e-commerce/view/{section}', function (string $section) {
         'section' => $sections[$section],
     ]);
 })->name('templates.ecommerce.section');
+
+Route::get('/templates/restaurant-menu-booking', function () {
+    $template = config('restaurant_template');
+    $menuItems = collect($template['menu_items']);
+
+    return view('templates.restaurant-menu-booking', [
+        'restaurant' => $template['restaurant'],
+        'categories' => $template['categories'],
+        'menuItems' => $template['menu_items'],
+        'popularItems' => $menuItems->where('bestseller', true)->values()->take(4)->all(),
+        'bookingTimes' => $template['booking_times'],
+        'reviews' => $template['reviews'],
+        'offers' => $template['offers'],
+        'adminMetrics' => $template['admin_metrics'],
+        'staffRoles' => $template['staff_roles'],
+        'orderStatuses' => $template['order_statuses'],
+    ]);
+})->name('templates.restaurant');
+
+Route::get('/templates/restaurant-menu-booking/menu', function () {
+    $template = config('restaurant_template');
+    $menuItems = collect($template['menu_items']);
+    $categoryNames = collect($template['categories'])->except('all');
+
+    return view('templates.restaurant-menu', [
+        'restaurant' => $template['restaurant'],
+        'categories' => $template['categories'],
+        'categoryNames' => $categoryNames,
+        'menuItems' => $template['menu_items'],
+        'menuGroups' => $categoryNames->mapWithKeys(fn ($label, $key) => [
+            $key => $menuItems->where('category', $key)->values()->all(),
+        ])->all(),
+        'popularItems' => $menuItems->where('bestseller', true)->values()->all(),
+    ]);
+})->name('templates.restaurant.menu');

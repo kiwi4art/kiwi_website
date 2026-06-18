@@ -1,0 +1,357 @@
+/* General Styling */
+:root {
+    --main-color: #1d2124; /* يمكنك تغيير هذا اللون حسب الحاجة */
+}
+
+@font-face {
+    font-family: "Cocon";
+    src: url("/font/CoconRegularFont.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+body {
+    font-family: "Cocon", "Arial", sans-serif;
+    /* font-size: ; */
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    transition: all 0.3s;
+}
+
+#sidebar {
+    width: 250px;
+    height: 100%;
+    background: #343a40;
+    color: #fff;
+    transition: all 0.3s;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: var(--main-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#sidebar .sidebar-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+    list-style: none;
+}
+
+#sidebar ul li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#sidebar ul li a i {
+    margin-right: 10px; /* Space between icon and text */
+    font-size: 1.2em;
+}
+
+#sidebar ul li a:hover {
+    background: #575d63;
+    text-decoration: none;
+}
+
+/* Dismiss Button */
+#dismiss-btn {
+    font-size: 24px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    /* background: rgb(132, 138, 137); */
+    background: #343a40;
+    color: white;
+    padding: 0px 20px;
+    height: 63px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-header {
+    display: flex;
+    align-items: center;
+}
+
+#sidebarCollapse {
+    font-size: 24px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand .logo {
+    height: 40px;
+    width: auto;
+}
+
+/* Page Content */
+#content {
+    width: 100%;
+    margin-left: 250px;
+    transition: all 0.3s;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+/* Active sidebar (collapsed) */
+.wrapper.collapsed #sidebar {
+    margin-left: -250px;
+}
+
+.wrapper.collapsed #content {
+    margin-left: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+    #sidebar {
+        margin-left: -250px;
+    }
+
+    .wrapper.collapsed #sidebar {
+        margin-left: 0;
+    }
+
+    #content {
+        margin-left: 0;
+    }
+    .navbar {
+        height: 63px;
+        padding: 0px 20px;
+    }
+
+    #sidebarCollapse {
+        margin-right: 10px;
+        position: relative;
+        z-index: 1050;
+    }
+
+    #sidebar ul li a {
+        padding: 10px 15px;
+    }
+
+    /* Logo size */
+    .navbar-brand .logo {
+        height: 30px;
+    }
+    .pagination .page-link {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+.alert {
+    font-family: "Roboto", sans-serif;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.alert .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.alert .close:focus {
+    outline: none;
+}
+
+.alert-danger {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
+
+.alert-danger .close {
+    color: #a94442;
+}
+/* Alert General Styling */
+.alert {
+    font-family: "Arial", sans-serif;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Success Alert Specific Styling */
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+/* Close Button inside Alert */
+.alert .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+.alert .close:focus {
+    outline: none;
+}
+
+.alert-success .close {
+    color: #155724;
+}
+
+ul.logout {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 10px 20px;
+    list-style-type: none;
+}
+
+ul.logout li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+    background-color: var(--main-color);
+}
+
+ul.logout li a:hover {
+    background-color: #575d63;
+    text-decoration: none;
+}
+
+ul.logout li a i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* Container for pagination */
+.pagination-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Pagination links styling */
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+}
+
+.pagination li {
+    margin: 0 5px;
+}
+
+.pagination .page-link {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 0.95rem;
+    color: black;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #575d63;
+    color: #fff;
+    text-decoration: none;
+    border-color: #575d63;
+}
+
+/* Active page styling */
+.pagination .page-item.active .page-link {
+    background-color: var(--main-color);
+    color: #fff;
+    border-color: var(--main-color);
+    cursor: default;
+}
+
+/* Disabled page link styling */
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+
+/* Small screen adjustments */
+/* @media (max-width: 768px) {
+} */

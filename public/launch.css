@@ -1,0 +1,7 @@
+/* Match the accepted section-heading geometry on standalone pages. */
+h1.launch-page-title{font-size:clamp(1.75rem,3.2vw,2.8rem);line-height:1.24;letter-spacing:-.035em;margin-bottom:.5rem}
+.work h1.launch-page-title{margin-bottom:.32rem}
+.contact h1.launch-page-title{margin-bottom:.85rem}
+.contact h1.launch-page-title:focus{outline-color:#c1e889}
+
+.footer-contact{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.2rem .7rem}.footer-cities{font-size:.8rem;color:var(--color-muted)}.contact .contact-cities{margin:.35rem 0 .55rem;font-size:.95rem}

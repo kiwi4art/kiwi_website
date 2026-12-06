@@ -46,3 +46,14 @@ require __DIR__ . '/web/auth.php';
 require __DIR__ . '/web/contact.php';
 
 Route::post('/subscribers', [SubscriberController::class, 'store'])->name('subscribers.store');
+
+Route::get('/api/portfolio', \App\Http\Controllers\PortfolioController::class)->name('portfolio.catalog');
+
+
+// Kiwi4art release frontend is opt-in.
+if (config('kiwi_launch.enabled')) {
+    require __DIR__ . '/web/launch.php';
+} else {
+    Route::get('/robots.txt', fn () => response()->file(base_path('release-frontend/legacy-robots.txt'), ['Content-Type'=>'text/plain; charset=UTF-8']));
+    Route::get('/favicon.ico', fn () => response()->file(base_path('release-frontend/legacy-favicon.ico'), ['Content-Type'=>'image/x-icon']));
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kiwi4art.com/sitemap.xml

@@ -25,6 +25,19 @@ class PortfolioController extends Controller
         })->filter()->unique('width')->map(fn ($v) => $v['src'].' '.$v['width'].'w')->implode(', ');
     }
 
+    /** Published projects that the public site can actually show (active category and a real cover). */
+    public static function publicProjects()
+    {
+        $categories = PortfolioCategory::where('active',true)->pluck('id');
+        return PortfolioProject::where('published',true)->whereIn('category_id',$categories)
+            ->get(['id','slug','cover','category_id'])->filter(fn ($p) => self::src($p->cover))->values();
+    }
+
+    public static function hasPublicProjects(): bool
+    {
+        return self::publicProjects()->isNotEmpty();
+    }
+
     public function __invoke()
     {
         $categories = PortfolioCategory::where('active',true)->orderBy('position')->orderBy('id')->get();

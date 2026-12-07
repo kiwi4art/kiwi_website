@@ -41,8 +41,15 @@ Route::get('/set-locale/{locale}', function (string $locale) {
 })->name('set-locale')->where('locale', 'ar|en');
 
 require __DIR__ . '/web/web.php';
-require __DIR__ . '/web/admin.php';
-require __DIR__ . '/web/auth.php';
+if (config('kiwi_launch.enabled')) {
+    // The old English admin template is retired: its URLs go to the Arabic Filament login.
+    $toPanelLogin = fn () => redirect()->to(\Filament\Facades\Filament::getPanel('admin')->getLoginUrl());
+    Route::get('/login', $toPanelLogin)->name('login');
+    Route::get('/dashboard', $toPanelLogin)->name('dashboard');
+} else {
+    require __DIR__ . '/web/admin.php';
+    require __DIR__ . '/web/auth.php';
+}
 require __DIR__ . '/web/contact.php';
 
 Route::post('/subscribers', [SubscriberController::class, 'store'])->name('subscribers.store');
@@ -54,6 +61,8 @@ Route::get('/api/portfolio', \App\Http\Controllers\PortfolioController::class)->
 if (config('kiwi_launch.enabled')) {
     require __DIR__ . '/web/launch.php';
 } else {
-    Route::get('/robots.txt', fn () => response()->file(base_path('release-frontend/legacy-robots.txt'), ['Content-Type'=>'text/plain; charset=UTF-8']));
+    Route::get('/robots.txt', fn () => config('kiwi.staging_noindex')
+        ? \App\Support\KiwiRobots::response(false)
+        : response()->file(base_path('release-frontend/legacy-robots.txt'), ['Content-Type'=>'text/plain; charset=UTF-8']));
     Route::get('/favicon.ico', fn () => response()->file(base_path('release-frontend/legacy-favicon.ico'), ['Content-Type'=>'image/x-icon']));
 }

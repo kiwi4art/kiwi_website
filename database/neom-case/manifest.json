@@ -1,0 +1,553 @@
+{
+  "_note": "Neom Gardens case studies. Imported unpublished by: php artisan kiwi:import-neom-case --apply. Images are stills from the published Neom Gardens videos (Buffer, Nov-Dec 2026). challenge/result stay empty until the client-approved copy arrives. Partner projects (neom-partner-*) download their mockups from neom-gardens.com/storage/private-label/ at import time, so run the import on a server that can reach that site.",
+  "projects": [
+    {
+      "slug": "neom-gardens-packaging",
+      "category": "labels",
+      "title": "Neom Gardens | هوية ولصاقات ورق العنب",
+      "summary": "عبوات حدائق نيوم من خط الإنتاج للسفرة: علب ورق العنب المحشي، دبس الرمان والخل، بصور وفيديوهات بتبيّن المنتج على الرف وعلى الصحن.",
+      "year": 2026,
+      "services": "تصميم لصاقات وتغليف، تصوير منتجات",
+      "position": 1,
+      "cover": "cover-packaging.jpg",
+      "gallery": [
+        {
+          "image": "packaging-tin-label.jpg",
+          "label": "لصاقة علبة ورق العنب المحشي"
+        },
+        {
+          "image": "packaging-sealed-tins.jpg",
+          "label": "العلب بعد الختم على خط الإنتاج"
+        },
+        {
+          "image": "packaging-tins-table.jpg",
+          "label": "تشكيلة العلب على السفرة"
+        },
+        {
+          "image": "packaging-bottles.jpg",
+          "label": "عبوات دبس الرمان والخل"
+        },
+        {
+          "image": "packaging-istanbul-tins.jpg",
+          "label": "العلبة جاهزة للتقديم"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-gardens-private-label",
+      "category": "labels",
+      "title": "Neom Gardens | منتجات بعلامة خاصة",
+      "summary": "منتجات بتنصنع على خطوط حدائق نيوم وبتنباع باسم علامة الزبون: لصاقات العلب والمرطبانات ومحتوى الإطلاق.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، محتوى إطلاق",
+      "position": 2,
+      "cover": "cover-private-label.jpg",
+      "gallery": [
+        {
+          "image": "private-label-rana-range.jpg",
+          "label": "تشكيلة مخللات وورق عنب بعلامة رنا"
+        },
+        {
+          "image": "private-label-rana-tin.jpg",
+          "label": "علبة ورق العنب المحشي بعلامة رنا"
+        },
+        {
+          "image": "private-label-rana-launch.jpg",
+          "label": "بوست إطلاق رنا للوكلاء"
+        },
+        {
+          "image": "private-label-line.jpg",
+          "label": "التعبئة على نفس خط المصنع"
+        },
+        {
+          "image": "private-label-your-brand.jpg",
+          "label": "صُنع لعلامتك: فيديو التصنيع بعلامة خاصة"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-gardens-social",
+      "category": "social",
+      "title": "Neom Gardens | فيديو وسوشال ميديا",
+      "summary": "ريلز وإعلانات قصيرة بالعربي والإنجليزي والتركي لإنستغرام وتيك توك وفيسبوك ويوتيوب: من خط الإنتاج للسفرة، وحملة معرض WorldFood إسطنبول 2026.",
+      "year": 2026,
+      "services": "فيديو قصير، موشن غرافيك، إدارة سوشال ميديا",
+      "position": 3,
+      "cover": "cover-social.jpg",
+      "gallery": [
+        {
+          "image": "social-pov-tower.jpg",
+          "label": "ريل POV: برج ورق العنب"
+        },
+        {
+          "image": "social-cabbage-line.jpg",
+          "label": "من الورقة للعلبة: الملفوف المحشي"
+        },
+        {
+          "image": "social-hot-fill.jpg",
+          "label": "لقطة من خط التعبئة"
+        },
+        {
+          "image": "social-kinetic-stats.jpg",
+          "label": "إعلان Kinetic beat للمعرض"
+        },
+        {
+          "image": "social-factory-drone.jpg",
+          "label": "لقطة جوية للمصنع"
+        },
+        {
+          "image": "social-worldfood-stand.jpg",
+          "label": "دعوة جناح WorldFood إسطنبول"
+        },
+        {
+          "image": "social-vine-tower.jpg",
+          "label": "افتح، اقلب، وبرج ورق العنب جاهز"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-sabah",
+      "category": "labels",
+      "title": "Sabah | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 9 منتجات لعلامة Sabah (صباح)، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 10,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/43c1781f-2e2d-4c51-9a8f-85ab89ac21e0.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/ab78d941-7fc4-4c37-b0d5-a1579bda69d3.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/11d8e630-c2ae-4eff-9662-6dabb8e52459.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/c7e49db9-4632-419d-a99a-c104c49a6b11.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/43c1781f-2e2d-4c51-9a8f-85ab89ac21e0.webp",
+          "label": "ورق عنب محشي 400 غ | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ab78d941-7fc4-4c37-b0d5-a1579bda69d3.webp",
+          "label": "ورق عنب 400 غ | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/11d8e630-c2ae-4eff-9662-6dabb8e52459.webp",
+          "label": "باذنجان مشوي 520 غ | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/c7e49db9-4632-419d-a99a-c104c49a6b11.webp",
+          "label": "دبس رمان 700 غ | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/38057c4f-e483-4d63-b7f2-1103d71deb66.webp",
+          "label": "خل عنب 500 مل | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/c925aa62-ed19-4fca-82f3-0f2ae579bd4d.webp",
+          "label": "خل تفاح 500 مل | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/fce6d22f-be32-44b7-813d-b7e6a347eacd.webp",
+          "label": "خل تمر 500 مل | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/77007188-37aa-4b65-809d-8bacb802806e.webp",
+          "label": "ماء ورد 500 مل | Sabah"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/d819acb1-96a9-4d7d-a018-9953d31188e9.webp",
+          "label": "ماء زهر 500 مل | Sabah"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-safia",
+      "category": "labels",
+      "title": "Safia | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 8 منتجات لعلامة Safia (صافية)، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 11,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/d0c54ceb-531c-4a32-9aa9-f81e58e62ca1.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/b37ae9fa-69e8-4076-8c1c-5b66dfb8ed68.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/63a608e3-c82c-4817-a4bf-e11548c29288.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/223c5733-c0b4-4fae-bddb-c7d09177e383.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/d0c54ceb-531c-4a32-9aa9-f81e58e62ca1.webp",
+          "label": "ورق عنب محشي 400 غ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/b37ae9fa-69e8-4076-8c1c-5b66dfb8ed68.webp",
+          "label": "ورق عنب محشي 2 كغ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/63a608e3-c82c-4817-a4bf-e11548c29288.webp",
+          "label": "ورق عنب (مرطبان) | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/223c5733-c0b4-4fae-bddb-c7d09177e383.webp",
+          "label": "دبس رمان 340 غ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/6927aece-cdb7-4677-a715-f559f5510532.webp",
+          "label": "دبس رمان 700 غ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/c46788e8-5a19-4104-a322-2c4b22d5fc20.webp",
+          "label": "دبس رمان 1 كغ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/bf19f001-edc7-4eb2-952c-c25d50e6e544.webp",
+          "label": "حمص حب 580 غ | Safia"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/1758d5c7-f704-40d5-b9b7-0bf468c352de.webp",
+          "label": "دبس فليفلة حلوة 380 غ / 720 غ | Safia"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-bayder",
+      "category": "labels",
+      "title": "Bayder | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 6 منتجات لعلامة Bayder (بيدر)، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 12,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/445f496c-882e-4be3-9d76-e15f5ed55631.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/db00ba80-1875-4965-bc1e-65a2fc13bcde.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/4147b1eb-1221-4462-ac78-d6367e330387.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/289ee75c-386b-4397-ac74-6ead2e6c8e59.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/445f496c-882e-4be3-9d76-e15f5ed55631.webp",
+          "label": "ورق عنب محشي 470 غ | Bayder"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/db00ba80-1875-4965-bc1e-65a2fc13bcde.webp",
+          "label": "ورق عنب 908 غ | Bayder"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/4147b1eb-1221-4462-ac78-d6367e330387.webp",
+          "label": "مخلل خيار بالشبت 680 غ | Bayder"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/289ee75c-386b-4397-ac74-6ead2e6c8e59.webp",
+          "label": "شرائح مخلل للبرغر 680 غ | Bayder"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/93583e27-f0f5-4324-9b59-75a3d4a2225d.webp",
+          "label": "مخلل هالبينو بالشبت 680 غ | Bayder"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/aae317f2-4437-4e55-8046-dd61e06f08ad.webp",
+          "label": "باذنجان مشوي 2900 غ | Bayder"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-gloria",
+      "category": "labels",
+      "title": "Gloria | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 6 منتجات لعلامة Gloria، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 13,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/ad6f92a7-b25b-41bd-96b1-d7d3a1920684.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/6c1f24c4-18f3-47d5-b71b-e4f1c176c589.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/4c66cddd-dbce-41be-a85d-74bba3b48f15.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/ee64615a-934b-4710-b9ec-a3e9645c51b6.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ad6f92a7-b25b-41bd-96b1-d7d3a1920684.webp",
+          "label": "ورق عنب محشي 400 غ | Gloria"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/6c1f24c4-18f3-47d5-b71b-e4f1c176c589.webp",
+          "label": "ورق عنب محشي بدبس الرمان | Gloria"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/4c66cddd-dbce-41be-a85d-74bba3b48f15.webp",
+          "label": "ورق عنب محشي بالكينوا والبندورة المجففة | Gloria"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ee64615a-934b-4710-b9ec-a3e9645c51b6.webp",
+          "label": "مخلل كورنيشون 680 غ | Gloria"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/a877f7d6-7502-4a44-8df2-5c79db18ddec.webp",
+          "label": "شرائح مخلل خيار 680 غ | Gloria"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/67d9a000-b003-4f2f-bd42-ffd6eb80ac18.webp",
+          "label": "دبس رمان 340 غ | Gloria"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-kinza",
+      "category": "labels",
+      "title": "Kinza | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 6 منتجات لعلامة Kinza (كينزا)، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 14,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/1bfeb3a8-68d4-48fb-a28c-9cfe12b43206.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/e5e5d1d2-c8d6-462a-9c60-1e77bfbd35bd.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/319d7de5-dd65-4c5c-8357-093fa91849af.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/a5fc7161-c536-47b2-9a9d-e1d4d851c63e.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/1bfeb3a8-68d4-48fb-a28c-9cfe12b43206.webp",
+          "label": "ورق عنب محشي بدبس الرمان 400 غ | Kinza"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/e5e5d1d2-c8d6-462a-9c60-1e77bfbd35bd.webp",
+          "label": "ورق عنب 908 غ | Kinza"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/319d7de5-dd65-4c5c-8357-093fa91849af.webp",
+          "label": "مخلل كورنيشون 680 غ | Kinza"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/a5fc7161-c536-47b2-9a9d-e1d4d851c63e.webp",
+          "label": "شرائح مخلل للبرغر 680 غ | Kinza"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ce6821a6-80ed-48ad-814e-3948e62dc013.webp",
+          "label": "شرائح مخلل للبرغر 1900 غ | Kinza"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/2193bd91-6e69-47fb-9ce4-8a98b49c273a.webp",
+          "label": "شرائح هالبينو 660 غ | Kinza"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-teeba-line",
+      "category": "labels",
+      "title": "Teeba Line | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 5 منتجات لعلامة Teeba Line، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 15,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/3811f272-f18f-452f-a72e-5d6ae939df60.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/ce3c06ee-d6cb-4adf-9106-16da00915201.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/f931a216-be66-438c-b833-caf7388cbeeb.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/34ccfa1e-a269-4395-8ffc-9880981bfbb1.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/3811f272-f18f-452f-a72e-5d6ae939df60.webp",
+          "label": "ورق عنب محشي 400 غ | Teeba Line"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ce3c06ee-d6cb-4adf-9106-16da00915201.webp",
+          "label": "ورق عنب محشي 2 كغ | Teeba Line"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/f931a216-be66-438c-b833-caf7388cbeeb.webp",
+          "label": "ورق عنب محشي بدبس الرمان 400 غ | Teeba Line"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/34ccfa1e-a269-4395-8ffc-9880981bfbb1.webp",
+          "label": "ورق عنب محشي بدبس الرمان 2 كغ | Teeba Line"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/f8df920f-dd7c-4ec9-9bad-f57a1250a794.webp",
+          "label": "ورق عنب 908 غ | Teeba Line"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-legend-foods",
+      "category": "labels",
+      "title": "Legend Foods | لصاقات خط منتجات بعلامة خاصة",
+      "summary": "تصميم لصاقات 4 منتجات لعلامة Legend Foods، بتنصنع على خطوط حدائق نيوم بتركيا وبتنباع باسم العلامة.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 16,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/082578ce-abc2-4376-86e6-4066a2f3befe.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/4d6f26f3-5a84-465d-b57b-54f2392caeed.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/aaf59704-1b60-4f42-861a-2fbcf6b9435c.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/e9c83c29-946b-4e1a-b5bc-eabfcca6eae8.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/082578ce-abc2-4376-86e6-4066a2f3befe.webp",
+          "label": "ورق عنب محشي بزيت الزيتون | Legend Foods"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/4d6f26f3-5a84-465d-b57b-54f2392caeed.webp",
+          "label": "ورق عنب محشي بدبس الرمان | Legend Foods"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/aaf59704-1b60-4f42-861a-2fbcf6b9435c.webp",
+          "label": "ورق عنب محشي بنكهة الليمون | Legend Foods"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/e9c83c29-946b-4e1a-b5bc-eabfcca6eae8.webp",
+          "label": "فليفلة محشية بالرز | Legend Foods"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-brands-1",
+      "category": "labels",
+      "title": "علامات خاصة لشركاء حدائق نيوم",
+      "summary": "لصاقات منتجات صممناها لعلامات خاصة بتنصنع على خطوط حدائق نيوم: AL SAWSAN (السوسن)، Orient Gardens، Alraki (الراقي)، Hana (هنا)، Reem (ريم)، Rana (رنا)، Foody's، FRESHLY، Vectoria.",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 17,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/14506c28-837f-4e25-a8f2-efab583efdf1.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/5553b8fa-ead5-4b68-a310-114e52c8f240.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/bf585c6c-ee98-49f4-bc1f-22dd65e96c9a.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/3195aceb-83cb-46f2-9c0f-dda825436291.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/14506c28-837f-4e25-a8f2-efab583efdf1.webp",
+          "label": "ورق عنب محشي بالرز 400 غ | AL SAWSAN"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/957fd163-e763-4dab-b411-dacc04672218.webp",
+          "label": "ورق عنب محشي بالرز 2000 غ | AL SAWSAN"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/ae6dc136-528d-465b-bbe0-2d2a7898d13f.webp",
+          "label": "دبس رمان 340 غ | AL SAWSAN"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/5553b8fa-ead5-4b68-a310-114e52c8f240.webp",
+          "label": "ورق عنب محشي 280 غ | Orient Gardens"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/bf585c6c-ee98-49f4-bc1f-22dd65e96c9a.webp",
+          "label": "ورق عنب محشي 400 غ | Alraki"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/3195aceb-83cb-46f2-9c0f-dda825436291.webp",
+          "label": "ورق عنب محشي | Hana"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/7a02acd4-b155-422f-a8f7-eb0346a8401c.webp",
+          "label": "ورق عنب محشي | Reem"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/4230204a-e1c9-4407-a25f-f6f96c0e4d45.webp",
+          "label": "ورق عنب محشي | Rana"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/33218cf7-02cd-4592-a4d1-3493951bd0b9.webp",
+          "label": "ورق عنب محشي بالرز 2 كغ | Foody's"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/e7205676-e43e-4088-b7d1-65450f4389d0.webp",
+          "label": "ورق عنب محشي 400 غ | FRESHLY"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/59e58fc7-c073-4134-99c2-0af9f6304035.webp",
+          "label": "ورق عنب محشي بالرز | Vectoria"
+        }
+      ],
+      "sections": []
+    },
+    {
+      "slug": "neom-partner-brands-2",
+      "category": "labels",
+      "title": "علامات خاصة لشركاء حدائق نيوم (٢)",
+      "summary": "لصاقات منتجات صممناها لعلامات خاصة بتنصنع على خطوط حدائق نيوم: Arev، Yanana، Adoliva، Khalid Derea Al Derea (خالد ضرعة الضرعة)، ALSAFIR (السفير).",
+      "year": 2026,
+      "services": "تصميم لصاقات بعلامة خاصة، موكابات منتجات",
+      "position": 18,
+      "cover": {
+        "compose": [
+          "https://neom-gardens.com/storage/private-label/partners/products/4e0efebc-6bbf-4c5d-bb86-0fcc779ee423.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/7c932e6a-2d13-4d90-b5ef-8bfefa9b9eef.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/d10b6058-b3e2-442f-bb8e-e0440194a216.webp",
+          "https://neom-gardens.com/storage/private-label/partners/products/d75c889c-e863-4264-9a5e-55ac55ea3ba6.webp"
+        ],
+        "background": "#f1f0eb"
+      },
+      "gallery": [
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/4e0efebc-6bbf-4c5d-bb86-0fcc779ee423.webp",
+          "label": "ورق عنب محشي 400 غ | Arev"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/7c932e6a-2d13-4d90-b5ef-8bfefa9b9eef.webp",
+          "label": "ورق عنب محشي 400 غ | Yanana"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/d10b6058-b3e2-442f-bb8e-e0440194a216.webp",
+          "label": "ورق عنب محشي بالرز | Adoliva"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/e4c020c7-f89b-4831-8530-e11fbc518acd.webp",
+          "label": "باذنجان محشي بالرز | Adoliva"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/a29bbb73-37fc-4d4d-96fe-011bcc9fe177.webp",
+          "label": "فليفلة محشية بالرز | Adoliva"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/d75c889c-e863-4264-9a5e-55ac55ea3ba6.webp",
+          "label": "ورق عنب محشي 400 غ | Khalid Derea Al Derea"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/d7e0610e-835a-429b-b370-c34faffeff18.webp",
+          "label": "ورق عنب محشي بدبس الرمان 400 غ | Khalid Derea Al Derea"
+        },
+        {
+          "image": "https://neom-gardens.com/storage/private-label/partners/products/8c1bdd6d-2529-4a49-97a2-4c24a9ba6372.webp",
+          "label": "ورق عنب محشي 2 كغ | ALSAFIR"
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

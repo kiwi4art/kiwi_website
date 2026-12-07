@@ -5,7 +5,8 @@ use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
 
 $root = base_path('release-frontend');
-$indexable = (bool) config('kiwi_launch.indexable');
+// Indexing needs KIWI_LAUNCH_INDEXABLE=true and KIWI_STAGING_NOINDEX=false; anything else stays noindex.
+$indexable = (bool) config('kiwi_launch.indexable') && ! config('kiwi.staging_noindex');
 $canonical = config('kiwi_launch.canonical');
 
 $read = static function (string $page) use ($root): string {
@@ -15,6 +16,11 @@ $read = static function (string $page) use ($root): string {
 };
 $web = static function (string $html, int $status = 200) use ($indexable, $canonical) {
     $html = str_replace('https://kiwi4art.com', $canonical, $html);
+    if (! PortfolioController::hasPublicProjects()) {
+        // No published work yet: hide the work link and send the hero CTA to the services section.
+        $html = str_replace('<a href="/work/">أعمالنا</a>', '', $html);
+        $html = str_replace('<a class="btn primary" href="/work/">استكشف أعمالنا</a>', '<a class="btn primary" href="/#services">شوف خدماتنا</a>', $html);
+    }
     $locations = config('kiwi_launch.locations', []);
     $cities = array_column($locations, 'city');
     if (str_contains($html, '<!-- KIWI_BUSINESS_SCHEMA -->')) {
@@ -73,7 +79,19 @@ $renderCase = static function (PortfolioProject $project) use ($read, $web, $can
 };
 
 Route::get('/', fn () => $web($read('index.html')))->name('home');
-Route::get('/work', fn () => $web($read('work/index.html')))->name('kiwi.work');
+Route::get('/work', function () use ($read, $web) {
+    $html = $read('work/index.html');
+    if (! PortfolioController::hasPublicProjects()) {
+        $message = 'مرحبا، بدي شوف أمثلة من أعمالكم مناسبة لمشروعي.';
+        $whatsapp = 'https://wa.me/'.preg_replace('/\D/', '', (string) config('kiwi_launch.telephone')).'?text='.rawurlencode($message);
+        $empty = '<div class="empty work-empty"><p>عم نجهّز الأعمال المنشورة. احكِ معنا لنشاركك أمثلة مناسبة لمشروعك.</p>'
+            .'<div class="actions"><a class="btn primary" href="/contact/?service=packaging">ابدأ مشروعك</a>'
+            .'<a class="btn ghost" href="'.e($whatsapp).'" data-whatsapp target="_blank" rel="noopener noreferrer">واتساب</a></div></div>';
+        $html = str_replace('<div class="cards" id="cards" aria-live="polite"></div>', '<div class="cards" id="cards" aria-live="polite">'.$empty.'</div>', $html);
+        $html = str_replace('</head>', '<meta name="robots" content="noindex, nofollow"></head>', $html);
+    }
+    return $web($html);
+})->name('kiwi.work');
 Route::get('/work/{slug}', function (string $slug) use ($publishedCase, $renderCase, $notFound) {
     $project = $publishedCase($slug);
     return $project ? $renderCase($project) : $notFound();
@@ -84,27 +102,26 @@ Route::get('/portfolio-details', fn () => response('', 301, ['Location'=>'/work/
 Route::get('/service-details', fn () => response('', 301, ['Location'=>'/#services']));
 Route::get('/starter-page', fn () => response('', 301, ['Location'=>'/']));
 
-Route::get('/robots.txt', function () use ($indexable, $canonical) {
-    $text = $indexable ? "User-agent: *\nAllow: /\nSitemap: ".$canonical."/sitemap.xml\n" : "User-agent: *\nDisallow: /\n";
-    return response($text, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
-});
+Route::get('/robots.txt', fn () => \App\Support\KiwiRobots::response($indexable, $canonical));
 Route::get('/sitemap.xml', function () use ($canonical, $indexable) {
-    $pages = ['/','/work/','/contact/'];
-    if ($indexable) {
-        $slugs = PortfolioProject::where('published', true)->whereHas('category', fn ($q) => $q->where('active', true)->whereIn('slug', ['labels','packaging']))
-            ->get(['slug','cover','gallery'])->filter(fn ($p) => (bool) PortfolioController::src($p->cover))->pluck('slug');
-        foreach ($slugs as $slug) $pages[] = '/work/'.rawurlencode($slug).'/';
+    // Always list the static pages; /work/ and case studies appear once something is published.
+    $pages = ['/', '/contact/'];
+    $public = PortfolioController::publicProjects();
+    if ($public->isNotEmpty()) {
+        $pages[] = '/work/';
+        $caseCategories = \App\Models\PortfolioCategory::whereIn('slug', ['labels', 'packaging'])->pluck('id')->all();
+        foreach ($public->whereIn('category_id', $caseCategories) as $project) $pages[] = '/work/'.rawurlencode($project->slug).'/';
     }
-    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    if ($indexable) foreach ($pages as $page) $xml .= '<url><loc>'.htmlspecialchars($canonical.$page, ENT_QUOTES | ENT_XML1, 'UTF-8').'</loc></url>';
-    return response($xml.'</urlset>', 200, [
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";
+    foreach ($pages as $page) $xml .= '  <url><loc>'.htmlspecialchars($canonical.$page, ENT_QUOTES | ENT_XML1, 'UTF-8').'</loc></url>'."\n";
+    return response($xml.'</urlset>'."\n", 200, [
         'Content-Type' => 'application/xml; charset=UTF-8',
         'X-Robots-Tag' => $indexable ? 'index, follow' : 'noindex, nofollow',
     ]);
 });
 
 $assets = [
-    'style.css'=>'text/css','round3.css'=>'text/css','launch.css'=>'text/css',
+    'site.css'=>'text/css','style.css'=>'text/css','round3.css'=>'text/css','launch.css'=>'text/css',
     'config.js'=>'application/javascript','launch-data.js'=>'application/javascript',
     'launch-site.js'=>'application/javascript','launch-case.js'=>'application/javascript',
     'favicon.ico'=>'image/x-icon','favicon.png'=>'image/png','apple-touch-icon.png'=>'image/png',
@@ -119,5 +136,11 @@ Route::get('/media/{asset}', function (string $asset) use ($root, $notFound) {
     $type = str_ends_with($asset, '.jpg') ? 'image/jpeg' : 'image/webp';
     return response()->file($path, ['Content-Type'=>$type,'Cache-Control'=>'public, max-age=3600']);
 })->where('asset', '(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:webp|jpg)');
+
+Route::get('/fonts/{font}', function (string $font) use ($root, $notFound) {
+    $path = $root.'/fonts/'.$font;
+    if (!is_file($path)) return $notFound();
+    return response()->file($path, ['Content-Type'=>'font/woff2','Cache-Control'=>'public, max-age=31536000, immutable']);
+})->where('font', '[a-z0-9-]+\\.woff2');
 
 Route::fallback($notFound);

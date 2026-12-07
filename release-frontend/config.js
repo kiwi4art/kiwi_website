@@ -17,5 +17,6 @@ document.documentElement.dataset.previewMode=String(KiwiConfig.isPreview());
 document.documentElement.dataset.heroVariant=KiwiConfig.heroVariant;
 document.addEventListener('DOMContentLoaded',()=>{
  KiwiConfig.apply();
+ document.querySelectorAll('[data-year]').forEach(el=>{el.textContent=String(new Date().getFullYear());});
  document.querySelectorAll('[data-whatsapp]:not([href])').forEach(el=>{el.href=KiwiConfig.whatsapp+(el.dataset.whatsappMessage?'?text='+encodeURIComponent(el.dataset.whatsappMessage):'');});
 });

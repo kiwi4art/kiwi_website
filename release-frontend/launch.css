@@ -1,7 +1,17 @@
 /* Match the accepted section-heading geometry on standalone pages. */
-h1.launch-page-title{font-size:clamp(1.75rem,3.2vw,2.8rem);line-height:1.24;letter-spacing:-.035em;margin-bottom:.5rem}
+h1.launch-page-title{font-size:clamp(1.75rem,3.2vw,2.8rem);line-height:1.24;letter-spacing:0;margin-bottom:.5rem}
 .work h1.launch-page-title{margin-bottom:.32rem}
 .contact h1.launch-page-title{margin-bottom:.85rem}
 .contact h1.launch-page-title:focus{outline-color:#c1e889}
 
 .footer-contact{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.2rem .7rem}.footer-cities{font-size:.8rem;color:var(--color-muted)}.contact .contact-cities{margin:.35rem 0 .55rem;font-size:.95rem}
+
+/* Design polish 2026-12-07: Arabic line breaking, footer. */
+h1,h2,h3,.lead{text-wrap:balance}
+p,li,summary,dd{text-wrap:pretty}
+footer.site-footer{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem 1.6rem;padding-block:1.6rem 2rem;border-top:1px solid var(--color-line)}
+.footer-nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;justify-content:center}
+.footer-nav a,.footer-contact a{color:#3d4a3c;text-decoration:none}
+.footer-nav a:hover,.footer-contact a:hover{color:var(--color-action);text-decoration:underline}
+.footer-copy{grid-column:1/-1;color:var(--color-muted);font-size:.8rem;text-align:center}
+@media(max-width:767px){footer.site-footer{grid-template-columns:1fr;justify-items:center;text-align:center}.footer-contact{justify-content:center}}

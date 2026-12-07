@@ -7,6 +7,7 @@
  const toContact=(k,pack)=>'/contact/?'+new URLSearchParams({service:toFilter(k)||'packaging',...(pack?{package:pack}:{})});
  const count=new Intl.NumberFormat('ar-AE');
  let model=R.empty(), active='all', detailId=null, slide=0, opener=null;
+ const emptyWork=q('cards')?.querySelector('.work-empty')?.outerHTML||'<div class="empty"><a class="btn ghost" href="/contact/?service=packaging">احكِ معنا عن مشروعك</a></div>';
  const picture=p=>R.gallery(p)[0];
  const art=(p,eager)=>picture(p)?'<div class="art art-photo shot-'+E(['label','jar','web','motion','social','identity','poster','brochure'].includes(p.art)?p.art:'general')+'">'+R.img(picture(p),p.title,{eager,attributes:'class="art-img" width="900" height="540"'})+'</div>':'';
  const categoryName=k=>model.categories.find(c=>c.id===k)?.name||'';
@@ -32,7 +33,7 @@
    return tag+' class="card '+(highlight?'featured-card':wide?'wide-card':'')+'">'+art(p,aboveFold&&i===0)+'<span class="card-info">'+(highlight?'<span class="feature-label">عمل مميّز</span>':'')+'<span class="tag">'+E(categoryName(p.category))+'</span><strong>'+E(p.title)+'</strong>'+(who?'<span class="client">'+E(who)+'</span>':'')+'<span class="card-more">'+(caseLink?'اقرأ دراسة الحالة':'شوف التفاصيل')+'</span></span>'+(caseLink?'</a>':'</button>');
   }).join('');
   if(q('home'))q('work').hidden=!projects.length;
-  else if(!projects.length)q('cards').innerHTML='<div class="empty"><a class="btn ghost" href="/contact/?service=packaging">احكِ معنا عن مشروعك</a></div>';
+  else if(!projects.length)q('cards').innerHTML=emptyWork;
  }
  function renderHome(){
   if(!q('home'))return;

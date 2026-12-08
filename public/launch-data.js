@@ -87,6 +87,18 @@ const LaunchData=(()=>{
   feedEl.showModal();
   if(!feedBack){history.pushState({feed:1},'',location.href);feedBack=true;}
   requestAnimationFrame(()=>{list.scrollTop=start*list.clientHeight;feedPlay();list.focus({preventScroll:true});});
+  feedEl.querySelector('.feed-hint')?.remove();
+  let seen=false;try{seen=localStorage.getItem('kiwiFeedHint')==='1';}catch{}
+  if(!seen&&items.length>1&&items.length-1>start){
+   const hint=document.createElement('div');hint.className='feed-hint';hint.setAttribute('aria-hidden','true');
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+   Object.entries({class:'feed-hint-arrow',viewBox:'0 0 24 24',width:44,height:44,fill:'none',stroke:'currentColor','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'}).forEach(([k,v])=>svg.setAttribute(k,v));
+   ['M6 15l6-6 6 6','M6 21l6-6 6 6'].forEach((dd,k)=>{const path=document.createElementNS(ns,'path');path.setAttribute('d',dd);if(k)path.setAttribute('opacity','.45');svg.append(path);});
+   const text=document.createElement('span');text.textContent='اسحب لفوق للمثال التالي';hint.append(svg,text);
+   feedEl.append(hint);
+   const done=()=>{hint.classList.add('is-gone');setTimeout(()=>hint.remove(),400);list.removeEventListener('scroll',done);try{localStorage.setItem('kiwiFeedHint','1');}catch{}};
+   list.addEventListener('scroll',done,{passive:true,once:true});setTimeout(done,4500);
+  }
  }
  return {esc,present,slug,imageSrc,videoSrc,load,empty,caseHref,gallery,img,media,beforeAfter,feed};
 })();

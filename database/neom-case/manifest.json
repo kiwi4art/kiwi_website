@@ -5,31 +5,60 @@
       "slug": "neom-gardens-packaging",
       "category": "labels",
       "title": "Neom Gardens | هوية ولصاقات ورق العنب",
-      "summary": "عبوات حدائق نيوم من خط الإنتاج للسفرة: علب ورق العنب المحشي، دبس الرمان والخل، بصور وفيديوهات بتبيّن المنتج على الرف وعلى الصحن.",
+      "summary": "لصاقة علبة ورق العنب المحشي 300 غ من حدائق نيوم بتسع نكهات، كل نكهة بلونها، مع موكابات وفيديوهات 3D للعلبة.",
       "year": 2026,
-      "services": "تصميم لصاقات وتغليف، تصوير منتجات",
+      "services": "تصميم لصاقات وتغليف، موكابات وفيديو 3D",
       "position": 1,
       "cover": "cover-packaging.jpg",
       "gallery": [
         {
-          "image": "packaging-tin-label.jpg",
-          "label": "لصاقة علبة ورق العنب المحشي"
+          "image": "packaging-poster-slide.jpg",
+          "video": "videos/packaging-tin-slide.mp4",
+          "label": "فيديو 3D: النكهات التسعة"
         },
         {
-          "image": "packaging-sealed-tins.jpg",
-          "label": "العلب بعد الختم على خط الإنتاج"
+          "image": "packaging-nine-flavours.jpg",
+          "label": "تسع نكهات، علبة 300 غ"
         },
         {
-          "image": "packaging-tins-table.jpg",
-          "label": "تشكيلة العلب على السفرة"
+          "image": "packaging-tin-sumac.jpg",
+          "label": "نكهة السماق"
+        },
+        {
+          "image": "packaging-tin-olive.jpg",
+          "label": "بزيت الزيتون"
+        },
+        {
+          "image": "packaging-poster-bounce.jpg",
+          "video": "videos/packaging-tin-bounce.mp4",
+          "label": "فيديو 3D: العلبة بتنط بين النكهات"
+        },
+        {
+          "image": "packaging-tin-chicken.jpg",
+          "label": "نكهة الدجاج"
+        },
+        {
+          "image": "packaging-tin-antioch.jpg",
+          "label": "نكهة أنطاكية"
+        },
+        {
+          "image": "packaging-poster-rain.jpg",
+          "video": "videos/packaging-tin-rain.mp4",
+          "label": "فيديو 3D: مطر العلب"
+        },
+        {
+          "image": "packaging-poster-switch.jpg",
+          "video": "videos/packaging-tin-switch.mp4",
+          "label": "فيديو 3D: تبديل النكهات"
+        },
+        {
+          "image": "packaging-poster-spin.jpg",
+          "video": "videos/packaging-tin-spin.mp4",
+          "label": "فيديو 3D: العلبة من كل الجهات"
         },
         {
           "image": "packaging-bottles.jpg",
           "label": "عبوات دبس الرمان والخل"
-        },
-        {
-          "image": "packaging-istanbul-tins.jpg",
-          "label": "العلبة جاهزة للتقديم"
         }
       ],
       "sections": []
@@ -54,15 +83,17 @@
         },
         {
           "image": "private-label-rana-launch.jpg",
-          "label": "بوست إطلاق رنا للوكلاء"
+          "video": "videos/private-label-rana-launch.mp4",
+          "label": "فيديو إطلاق رنا للوكلاء"
+        },
+        {
+          "image": "private-label-poster-beat.jpg",
+          "video": "videos/private-label-beat.mp4",
+          "label": "فيديو: تصنيع بعلامتك الخاصة من تركيا"
         },
         {
           "image": "private-label-line.jpg",
           "label": "التعبئة على نفس خط المصنع"
-        },
-        {
-          "image": "private-label-your-brand.jpg",
-          "label": "صُنع لعلامتك: فيديو التصنيع بعلامة خاصة"
         }
       ],
       "sections": []
@@ -71,7 +102,7 @@
       "slug": "neom-gardens-social",
       "category": "social",
       "title": "Neom Gardens | فيديو وسوشال ميديا",
-      "summary": "ريلز وإعلانات قصيرة بالعربي والإنجليزي والتركي لإنستغرام وتيك توك وفيسبوك ويوتيوب: من خط الإنتاج للسفرة، وحملة معرض WorldFood إسطنبول 2026.",
+      "summary": "ريلز وإعلانات قصيرة بالعربي والإنجليزي والتركي لإنستغرام وتيك توك وفيسبوك ويوتيوب: من خط الإنتاج للسفرة، وحملة معرض WorldFood إسطنبول 2026. اضغط على أي فيديو لتشغيله.",
       "year": 2026,
       "services": "فيديو قصير، موشن غرافيك، إدارة سوشال ميديا",
       "position": 3,
@@ -79,31 +110,38 @@
       "gallery": [
         {
           "image": "social-pov-tower.jpg",
-          "label": "ريل POV: برج ورق العنب"
+          "label": "ريل POV: برج ورق العنب",
+          "video": "videos/social-pov-tower.mp4"
         },
         {
           "image": "social-cabbage-line.jpg",
-          "label": "من الورقة للعلبة: الملفوف المحشي"
+          "label": "من الورقة للعلبة: الملفوف المحشي",
+          "video": "videos/social-cabbage-line.mp4"
         },
         {
           "image": "social-hot-fill.jpg",
-          "label": "لقطة من خط التعبئة"
+          "label": "لقطة من خط التعبئة",
+          "video": "videos/social-hot-fill.mp4"
         },
         {
           "image": "social-kinetic-stats.jpg",
-          "label": "إعلان Kinetic beat للمعرض"
+          "label": "إعلان Kinetic beat للمعرض",
+          "video": "videos/social-kinetic-stats.mp4"
         },
         {
           "image": "social-factory-drone.jpg",
-          "label": "لقطة جوية للمصنع"
+          "label": "لقطة جوية للمصنع",
+          "video": "videos/social-factory-drone.mp4"
         },
         {
           "image": "social-worldfood-stand.jpg",
-          "label": "دعوة جناح WorldFood إسطنبول"
+          "label": "دعوة جناح WorldFood إسطنبول",
+          "video": "videos/social-worldfood-stand.mp4"
         },
         {
           "image": "social-vine-tower.jpg",
-          "label": "افتح، اقلب، وبرج ورق العنب جاهز"
+          "label": "افتح، اقلب، وبرج ورق العنب جاهز",
+          "video": "videos/social-vine-tower.mp4"
         }
       ],
       "sections": []

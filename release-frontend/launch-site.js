@@ -82,11 +82,11 @@
   detailId=p.id;
   const nav=g.length>1?'<div class="gallery-controls"><button type="button" class="btn ghost" data-slide="prev">الصورة السابقة</button><span aria-live="polite">'+count.format(slide+1)+' / '+count.format(g.length)+'</span><button type="button" class="btn ghost" data-slide="next">الصورة التالية</button></div>':'';
   const link=(()=>{try{const u=new URL(p.url);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}})();
-  q('modalBody').innerHTML='<div class="modal-head"><h2 id="dialogTitle" tabindex="-1">'+E(p.title)+'</h2><button type="button" class="btn ghost" data-close>إغلاق</button></div>'+(m?'<figure class="gallery-figure">'+R.img(m,m.label||p.title)+'<figcaption>'+E(m.label||p.title)+'</figcaption></figure>':'')+nav+
+  q('modalBody').innerHTML='<div class="modal-head"><h2 id="dialogTitle" tabindex="-1">'+E(p.title)+'</h2><button type="button" class="btn ghost" data-close>إغلاق</button></div>'+(m?'<figure class="gallery-figure'+(R.videoSrc(m.video)?' is-video':'')+'">'+R.media(m,m.label||p.title)+'<figcaption>'+E(m.label||p.title)+'</figcaption></figure>':'')+nav+
    (R.present(p.summary)?'<p>'+E(p.summary)+'</p>':'')+'<div class="dialog-end"><a class="btn primary" href="'+E(toContact(p.category))+'">اطلب تصميم مشابه</a>'+(link?'<a href="'+E(link)+'" target="_blank" rel="noopener noreferrer">افتح المشروع</a>':'')+'</div>';
   if(!modal.open){modal.showModal();document.body.classList.add('modal-open');q('dialogTitle').focus({preventScroll:true});}
  }
- modal?.addEventListener('close',()=>{detailId=null;document.body.classList.remove('modal-open');if(opener?.isConnected)opener.focus({preventScroll:true});});
+ modal?.addEventListener('close',()=>{modal.querySelectorAll('video').forEach(v=>v.pause());detailId=null;document.body.classList.remove('modal-open');if(opener?.isConnected)opener.focus({preventScroll:true});});
  document.addEventListener('click',e=>{
   const control=e.target.closest('[data-filter],[data-detail],[data-slide],[data-close]');if(!control)return;
   if(control.hasAttribute('data-close')){modal?.close();return;}

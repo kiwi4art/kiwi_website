@@ -38,10 +38,16 @@ const LaunchData=(()=>{
   const set=srcset(m.srcset);
   return '<img src="'+esc(src)+'"'+(set?' srcset="'+esc(set)+'" sizes="'+esc(sizes)+'"':'')+' alt="'+esc(alt)+'" '+(eager?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async" '+attributes+'>';
  }
+ const videoSrc=v=>typeof v==='string'&&/^\/storage\/portfolio\/videos\/[a-f0-9-]{36}\.mp4$/i.test(v)?v:'';
+ function media(m,alt='',opts={}){
+  const video=videoSrc(m?.video), poster=imageSrc(m?.src);
+  if(!video)return img(m,alt,opts);
+  return '<video class="media-video" controls playsinline preload="none"'+(poster?' poster="'+esc(poster)+'"':'')+' aria-label="'+esc(alt)+'"><source src="'+esc(video)+'" type="video/mp4"></video>';
+ }
  function beforeAfter(before,after){
   if(!imageSrc(before)||!imageSrc(after))return '';
   return '<div class="compare-block"><div class="compare-media" style="--split:50%">'+img({src:after},'شكل العبوة بعد التصميم',{attributes:'width="900" height="540"'})+'<div class="compare-before">'+img({src:before},'شكل العبوة قبل التصميم',{attributes:'width="900" height="540"'})+'</div><span class="compare-tag compare-tag-before">قبل</span><span class="compare-tag compare-tag-after">بعد</span><i aria-hidden="true"></i><input type="range" dir="rtl" class="compare-input" min="0" max="100" value="50" aria-label="مساحة ظهور صورة قبل التصميم"></div><p>حرّك المؤشر لتشوف الفرق.</p></div>';
  }
  document.addEventListener('input',e=>{if(e.target.matches('.compare-input')){e.target.parentElement.style.setProperty('--split',e.target.value+'%');e.target.setAttribute('aria-valuetext',e.target.value+'٪ لصورة قبل');}});
- return {esc,present,slug,imageSrc,load,empty,caseHref,gallery,img,beforeAfter};
+ return {esc,present,slug,imageSrc,videoSrc,load,empty,caseHref,gallery,img,media,beforeAfter};
 })();

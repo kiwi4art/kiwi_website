@@ -15,6 +15,12 @@ class PortfolioController extends Controller
         return Storage::disk('public')->exists($path) ? '/storage/'.$path : null;
     }
 
+    public static function videoSrc(?string $path): ?string
+    {
+        if (!$path || !preg_match('#^portfolio/videos/[a-f0-9-]{36}\.mp4$#D', $path)) return null;
+        return Storage::disk('public')->exists($path) ? '/storage/'.$path : null;
+    }
+
     private static function srcset(string $src): string
     {
         return collect([480,960,1440])->map(function ($w) use ($src) {
@@ -46,8 +52,8 @@ class PortfolioController extends Controller
         $projects = $rows->map(function (PortfolioProject $p) {
             $cover = self::src($p->cover);
             $gallery = collect([['image'=>$p->cover,'label'=>$p->title], ...($p->gallery ?? [])])
-                ->map(fn ($row) => ['src'=>self::src($row['image'] ?? null),'label'=>$row['label'] ?? ''])
-                ->filter(fn ($row) => $row['src'])->unique('src')->map(fn ($row) => $row + ['srcset'=>self::srcset($row['src'])])->values()->all();
+                ->map(fn ($row) => array_filter(['src'=>self::src($row['image'] ?? null),'video'=>self::videoSrc($row['video'] ?? null),'label'=>$row['label'] ?? ''], fn ($v) => $v !== null))
+                ->filter(fn ($row) => $row['src'] ?? null)->unique('src')->map(fn ($row) => $row + ['srcset'=>self::srcset($row['src'])])->values()->all();
             $client = $p->client?->published && $p->client->hasWrittenConsent() ? $p->client : null;
             $before = self::src($p->before);
             $after = self::src($p->after);

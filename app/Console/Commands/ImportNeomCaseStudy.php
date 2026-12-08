@@ -27,6 +27,8 @@ class ImportNeomCaseStudy extends Command
     /** Remote images may only come from the client's own private-label media. */
     public const REMOTE_PREFIX = 'https://neom-gardens.com/storage/private-label/';
 
+    public const MAX_VIDEO = 20 * 1024 * 1024;
+
     private array $bytes = [];
 
     public function handle(): int
@@ -53,6 +55,11 @@ class ImportNeomCaseStudy extends Command
                 }
             }
             if (blank($p['cover'] ?? null)) $errors[] = "{$label}: missing cover";
+            foreach ($this->videos($p) as $video) {
+                $file = $dir.'/'.$video;
+                if (! preg_match('#^videos/[a-z0-9-]+\.mp4$#D', $video) || ! is_file($file)) $errors[] = "{$label}: missing video {$video}";
+                elseif (filesize($file) > self::MAX_VIDEO || substr((string) file_get_contents($file, false, null, 4, 4), 0, 4) !== 'ftyp') $errors[] = "{$label}: invalid video {$video}";
+            }
         }
         if ($errors) {
             foreach ($errors as $e) $this->error($e);
@@ -110,7 +117,11 @@ class ImportNeomCaseStudy extends Command
                 'cover' => is_array($p['cover'])
                     ? $this->storeComposite($p['cover'], $dir, $stored)
                     : $store($p['cover'], 'cover'),
-                'gallery' => collect($p['gallery'] ?? [])->map(fn ($g) => ['image' => $store($g['image'], 'gallery'), 'label' => $g['label'] ?? ''])->all(),
+                'gallery' => collect($p['gallery'] ?? [])->map(fn ($g) => array_filter([
+                    'image' => $store($g['image'], 'gallery'),
+                    'video' => isset($g['video']) ? $this->storeVideo($dir.'/'.$g['video'], $stored) : null,
+                    'label' => $g['label'] ?? '',
+                ], fn ($v) => $v !== null))->all(),
                 'sections' => collect($p['sections'] ?? [])->map(fn ($s) => [
                     'title' => $s['title'], 'text' => $s['text'] ?? '',
                     'images' => array_map(fn ($f) => $store($f, 'sections'), $s['images'] ?? []),
@@ -145,20 +156,49 @@ class ImportNeomCaseStudy extends Command
         return $this->bytes[$ref] = $body;
     }
 
-    /** Cover made of up to 4 product images side by side on a 1440x857 canvas. */
+    /** Crop transparent or near-white margins so every product fills its slot the same way. */
+    private function trim(\GdImage $img): \GdImage
+    {
+        [$w, $h] = [imagesx($img), imagesy($img)];
+        $blank = function (int $x, int $y) use ($img): bool {
+            $c = imagecolorat($img, $x, $y);
+            $a = ($c >> 24) & 0x7F;
+            return $a > 100 || ((($c >> 16) & 0xFF) > 238 && (($c >> 8) & 0xFF) > 238 && ($c & 0xFF) > 238);
+        };
+        $step = max(1, (int) floor(min($w, $h) / 400));
+        [$x0, $y0, $x1, $y1] = [$w, $h, -1, -1];
+        for ($y = 0; $y < $h; $y += $step) {
+            for ($x = 0; $x < $w; $x += $step) {
+                if ($blank($x, $y)) continue;
+                $x0 = min($x0, $x); $x1 = max($x1, $x); $y0 = min($y0, $y); $y1 = max($y1, $y);
+            }
+        }
+        if ($x1 < 0) return $img;
+        $m = 2 * $step;
+        $x0 = max(0, $x0 - $m); $y0 = max(0, $y0 - $m); $x1 = min($w - 1, $x1 + $m); $y1 = min($h - 1, $y1 + $m);
+        $out = imagecreatetruecolor($x1 - $x0 + 1, $y1 - $y0 + 1);
+        imagealphablending($out, false); imagesavealpha($out, true);
+        imagefill($out, 0, 0, imagecolorallocatealpha($out, 0, 0, 0, 127));
+        imagecopy($out, $img, 0, 0, $x0, $y0, $x1 - $x0 + 1, $y1 - $y0 + 1);
+        imagedestroy($img);
+        return $out;
+    }
+
+    /** Cover made of up to 3 product images side by side on a 1440x857 canvas. */
     private function storeComposite(array $cover, string $dir, array &$stored): string
     {
         [$w, $h] = [1440, 857];
         $canvas = imagecreatetruecolor($w, $h);
-        $hex = ltrim($cover['background'] ?? '#f1f0eb', '#');
+        $hex = ltrim($cover['background'] ?? '#ffffff', '#');
         imagefill($canvas, 0, 0, imagecolorallocate($canvas, hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))));
         imagealphablending($canvas, true);
-        $items = array_slice($cover['compose'] ?? [], 0, 4);
-        $pad = 60; $gap = 40;
+        $items = array_slice($cover['compose'] ?? [], 0, 3);
+        $pad = 48; $gap = 32;
         $slot = (int) floor(($w - 2 * $pad - $gap * (count($items) - 1)) / max(1, count($items)));
         foreach ($items as $i => $ref) {
             $img = @imagecreatefromstring($this->load($ref, $dir));
             if (! $img) continue;
+            $img = $this->trim($img);
             $scale = min($slot / imagesx($img), ($h - 2 * $pad) / imagesy($img));
             $dw = (int) round(imagesx($img) * $scale); $dh = (int) round(imagesy($img) * $scale);
             imagecopyresampled($canvas, $img, $pad + $i * ($slot + $gap) + (int) (($slot - $dw) / 2), (int) (($h - $dh) / 2), 0, 0, $dw, $dh, imagesx($img), imagesy($img));
@@ -173,6 +213,24 @@ class ImportNeomCaseStudy extends Command
         return $path;
     }
 
+    private function storeVideo(string $file, array &$stored): string
+    {
+        $path = 'portfolio/videos/'.\Illuminate\Support\Str::uuid().'.mp4';
+        $stream = fopen($file, 'rb');
+        try {
+            if (! Storage::disk('public')->writeStream($path, $stream)) throw new \RuntimeException("could not store video {$file}");
+        } finally {
+            if (is_resource($stream)) fclose($stream);
+        }
+        $stored[] = $path;
+        return $path;
+    }
+
+    private function videos(array $p): array
+    {
+        return array_values(array_filter(array_map(fn ($g) => $g['video'] ?? null, $p['gallery'] ?? [])));
+    }
+
     private function files(array $p): array
     {
         $cover = $p['cover'] ?? null;
@@ -185,13 +243,17 @@ class ImportNeomCaseStudy extends Command
 
     private function storedPaths(PortfolioProject $p): array
     {
-        return array_filter([$p->cover, ...array_column($p->gallery ?? [], 'image'),
+        return array_filter([$p->cover, ...array_column($p->gallery ?? [], 'image'), ...array_column($p->gallery ?? [], 'video'),
             ...array_merge([], ...array_map(fn ($s) => $s['images'] ?? [], $p->sections ?? []))]);
     }
 
     private function deleteVariants(array $paths): void
     {
         foreach ($paths as $path) {
+            if (preg_match('#^portfolio/videos/[a-f0-9-]{36}\.mp4$#D', (string) $path)) {
+                Storage::disk('public')->delete($path);
+                continue;
+            }
             if (! preg_match('#^portfolio/[a-f0-9-]{36}-1440\.webp$#D', (string) $path)) continue;
             Storage::disk('public')->delete(array_map(fn ($w) => preg_replace('/-1440\.webp$/', "-{$w}.webp", $path), [480, 960, 1440]));
         }

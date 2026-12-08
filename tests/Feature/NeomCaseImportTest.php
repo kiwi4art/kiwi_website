@@ -118,4 +118,28 @@ class NeomCaseImportTest extends TestCase
         $this->assertSame(0, PortfolioProject::count());
         $this->assertSame([], Storage::disk('public')->allFiles());
     }
+
+    public function test_gallery_video_is_stored_and_served(): void
+    {
+        mkdir($this->dir.'/videos');
+        file_put_contents($this->dir.'/videos/clip.mp4', "\x00\x00\x00\x18ftypmp42".str_repeat("\0", 64));
+        $m = $this->manifest(['gallery' => [['image' => 'a.png', 'video' => 'videos/clip.mp4', 'label' => 'فيديو']], 'sections' => []]);
+        $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertSuccessful();
+        $p = PortfolioProject::firstOrFail();
+        $this->assertMatchesRegularExpression('#^portfolio/videos/[a-f0-9-]{36}\.mp4$#', $p->gallery[0]['video']);
+        Storage::disk('public')->assertExists($p->gallery[0]['video']);
+        $p->update(['published' => true]);
+        $json = $this->getJson('/api/portfolio')->assertOk()->json('projects.0.gallery');
+        $this->assertSame('/storage/'.$p->gallery[0]['video'], $json[1]['video']);
+        $this->assertArrayNotHasKey('video', $json[0]);
+    }
+
+    public function test_invalid_video_is_rejected(): void
+    {
+        mkdir($this->dir.'/videos');
+        file_put_contents($this->dir.'/videos/bad.mp4', 'not a video at all');
+        $m = $this->manifest(['gallery' => [['image' => 'a.png', 'video' => 'videos/bad.mp4']], 'sections' => []]);
+        $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertFailed();
+        $this->assertSame(0, PortfolioProject::count());
+    }
 }

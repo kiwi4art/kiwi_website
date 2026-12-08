@@ -9,6 +9,7 @@
  }else{
   const c=project.caseStudy||{}, customer=data.clients.find(x=>x.id===c.clientId), notes=[c.services,c.year&&String(c.year)].filter(R.present);
   const title=project.title, challenge=R.present(c.challenge)?c.challenge:R.present(project.summary)?project.summary:'';
+  const work=R.gallery(project).filter(m=>m!==cover);
   const compare=R.beforeAfter(c.before,c.after||cover.src);
   const next=data.projects.filter(p=>p.category==='labels'&&p!==project&&R.gallery(p).length)[0];
   const sections=(Array.isArray(c.sections)?c.sections:[]).filter(x=>R.present(x?.title)).map(x=>({...x,images:(Array.isArray(x.images)?x.images:[]).filter(v=>R.imageSrc(v)&&v!==cover.src)}));
@@ -16,6 +17,7 @@
   main.innerHTML='<header class="case-intro"><p class="tag">لصاقات وتغليف</p><h1>'+E(title)+'</h1>'+
    (R.present(customer?.name)?'<p>'+E(customer.name)+'</p>':'')+(notes.length?'<p class="case-meta">'+notes.map(E).join(' | ')+'</p>':'')+
    '</header><figure class="case-cover">'+R.img(cover,title,{eager:true,sizes:'(max-width: 900px) 90vw, 900px',attributes:'width="1450" height="967"'})+'</figure>'+
+   (work.length?'<section class="case-chapter case-work"><h2>من الشغل</h2><div class="case-gallery">'+work.map(m=>'<figure class="case-tile'+(R.videoSrc(m.video)?' is-video':'')+'">'+R.media(m,m.label||title,{sizes:'(max-width: 767px) 92vw, 440px'})+(R.present(m.label)?'<figcaption>'+E(m.label)+'</figcaption>':'')+'</figure>').join('')+'</div></section>':'')+
    (challenge||compare?'<section class="case-chapter"><h2>'+(challenge?'التحدّي':'العبوة قبل وبعد')+'</h2>'+(challenge?'<p>'+E(challenge)+'</p>':'')+compare+'</section>':'')+
    sections.filter(x=>R.present(x.text)||x.images.length).map(x=>'<section class="case-chapter"><h2>'+E(x.title)+'</h2>'+(R.present(x.text)?'<p>'+E(x.text).replace(/\n/g,'<br>')+'</p>':'')+(x.images.length?'<div class="case-photo-list">'+x.images.map(v=>R.img({src:v},x.title)).join('')+'</div>':'')+'</section>').join('')+
    (R.present(c.result)?'<section class="case-chapter"><h2>النتيجة</h2><p>'+E(c.result)+'</p></section>':'')+

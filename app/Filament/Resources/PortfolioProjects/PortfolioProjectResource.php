@@ -29,7 +29,7 @@ class PortfolioProjectResource extends Resource
             Textarea::make('summary')->label('الوصف المختصر')->maxLength(800), self::upload('cover','الغلاف'),
             self::position(), Toggle::make('published')->label('منشور'), Toggle::make('featured')->label('مميّز'),
             Repeater::make('gallery')->label('معرض الصور')->maxItems(12)->defaultItems(0)->schema([
-                self::upload('image','الصورة')->required(), TextInput::make('label')->label('وصف الصورة')->maxLength(180)
+                self::upload('image','الصورة')->required(), self::video(), TextInput::make('label')->label('وصف الصورة')->maxLength(180)
             ])->columnSpanFull(),
             TextInput::make('year')->label('السنة')->numeric()->minValue(1900)->maxValue((int) date('Y') + 1),
             TextInput::make('services')->label('الخدمات')->maxLength(220),
@@ -60,6 +60,14 @@ class PortfolioProjectResource extends Resource
     protected static function position(): TextInput
     {
         return TextInput::make('position')->label('الترتيب')->integer()->minValue(0)->default(0)->required();
+    }
+
+    /** Optional MP4 shown instead of the image in the gallery; the image becomes its poster. */
+    protected static function video(): FileUpload
+    {
+        return FileUpload::make('video')->label('فيديو (اختياري، MP4)')->disk('public')->directory('portfolio/videos')
+            ->acceptedFileTypes(['video/mp4'])->maxSize(20480)
+            ->getUploadedFileNameForStorageUsing(fn (TemporaryUploadedFile $file): string => (string) \Illuminate\Support\Str::uuid().'.mp4');
     }
 
     protected static function upload(string $key, string $label): FileUpload

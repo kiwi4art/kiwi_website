@@ -52,7 +52,7 @@ class PortfolioController extends Controller
         $projects = $rows->map(function (PortfolioProject $p) {
             $cover = self::src($p->cover);
             $gallery = collect([['image'=>$p->cover,'label'=>$p->title], ...($p->gallery ?? [])])
-                ->map(fn ($row) => array_filter(['src'=>self::src($row['image'] ?? null),'video'=>self::videoSrc($row['video'] ?? null),'label'=>$row['label'] ?? ''], fn ($v) => $v !== null))
+                ->map(fn ($row) => array_filter(['src'=>self::src($row['image'] ?? null),'video'=>self::videoSrc($row['video'] ?? null),'label'=>$row['label'] ?? '','cutout'=>!empty($row['cutout']) ? true : null], fn ($v) => $v !== null))
                 ->filter(fn ($row) => $row['src'] ?? null)->unique('src')->map(fn ($row) => $row + ['srcset'=>self::srcset($row['src'])])->values()->all();
             $client = $p->client?->published && $p->client->hasWrittenConsent() ? $p->client : null;
             $before = self::src($p->before);

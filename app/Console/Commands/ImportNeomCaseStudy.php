@@ -118,7 +118,8 @@ class ImportNeomCaseStudy extends Command
                     ? $this->storeComposite($p['cover'], $dir, $stored)
                     : $store($p['cover'], 'cover'),
                 'gallery' => collect($p['gallery'] ?? [])->map(fn ($g) => array_filter([
-                    'image' => $store($g['image'], 'gallery'),
+                    'image' => $this->isRemote($g['image']) ? $this->storeCutout($g['image'], $dir, $stored) : $store($g['image'], 'gallery'),
+                    'cutout' => $this->isRemote($g['image']) ? true : null,
                     'video' => isset($g['video']) ? $this->storeVideo($dir.'/'.$g['video'], $stored) : null,
                     'label' => $g['label'] ?? '',
                 ], fn ($v) => $v !== null))->all(),
@@ -184,21 +185,123 @@ class ImportNeomCaseStudy extends Command
         return $out;
     }
 
+
+    /** Remote product mockup stored as a transparent cut-out, cropped to the product. */
+    private function storeCutout(string $ref, string $dir, array &$stored): string
+    {
+        $img = @imagecreatefromstring($this->load($ref, $dir));
+        if (! $img) throw new \RuntimeException("could not read image {$ref}");
+        $img = $this->trim($this->cutout($img));
+        ob_start();
+        imagepng($img);
+        $png = (string) ob_get_clean();
+        imagedestroy($img);
+        $path = PortfolioImage::storeBytes($png, 'gallery');
+        $stored[] = $path;
+        return $path;
+    }
+
+    /**
+     * Make a flat studio background transparent: flood-fill from the edges over pixels close to the
+     * border colour, with a soft edge. Images that already have transparent edges, or whose edges are
+     * not one flat colour (photos), come back unchanged apart from size.
+     */
+    private function cutout(\GdImage $src): \GdImage
+    {
+        [$sw, $sh] = [imagesx($src), imagesy($src)];
+        $scale = min(1, 1440 / max($sw, $sh));
+        [$w, $h] = [max(1, (int) round($sw * $scale)), max(1, (int) round($sh * $scale))];
+        $img = imagecreatetruecolor($w, $h);
+        imagealphablending($img, false); imagesavealpha($img, true);
+        imagefill($img, 0, 0, imagecolorallocatealpha($img, 0, 0, 0, 127));
+        imagecopyresampled($img, $src, 0, 0, 0, 0, $w, $h, $sw, $sh);
+        imagedestroy($src);
+
+        $border = [];
+        $n = 0; $clear = 0;
+        foreach ([[0, 1, 0], [0, 1, $h - 1], [1, 0, 0], [1, 0, $w - 1]] as [$vertical, , $fixed]) {
+            $len = $vertical ? $h : $w;
+            for ($i = 0; $i < $len; $i += max(1, (int) ($len / 60))) {
+                $c = $vertical ? imagecolorat($img, $fixed, $i) : imagecolorat($img, $i, $fixed);
+                $n++;
+                if ((($c >> 24) & 0x7F) > 100) { $clear++; continue; }
+                $border[] = [($c >> 16) & 0xFF, ($c >> 8) & 0xFF, $c & 0xFF];
+            }
+        }
+        if ($clear > $n * 0.5 || ! $border) return $img;
+        $bg = [0, 0, 0];
+        foreach ([0, 1, 2] as $k) { $v = array_column($border, $k); sort($v); $bg[$k] = $v[intdiv(count($v), 2)]; }
+        $close = count(array_filter($border, fn ($p) => abs($p[0] - $bg[0]) + abs($p[1] - $bg[1]) + abs($p[2] - $bg[2]) < 45));
+        if ($close < count($border) * 0.85) return $img;
+
+        $hard = 48; $soft = 96;
+        $dist = function (int $c) use ($bg): int {
+            return abs((($c >> 16) & 0xFF) - $bg[0]) + abs((($c >> 8) & 0xFF) - $bg[1]) + abs(($c & 0xFF) - $bg[2]);
+        };
+        $seen = str_repeat("\0", $w * $h);
+        $stack = [];
+        for ($x = 0; $x < $w; $x++) { $stack[] = $x; $stack[] = ($h - 1) * $w + $x; }
+        for ($y = 0; $y < $h; $y++) { $stack[] = $y * $w; $stack[] = $y * $w + $w - 1; }
+        while ($stack) {
+            $i = array_pop($stack);
+            if ($seen[$i] !== "\0") continue;
+            $seen[$i] = "\1";
+            $x = $i % $w; $y = intdiv($i, $w);
+            $c = imagecolorat($img, $x, $y);
+            if ((($c >> 24) & 0x7F) > 100) { $d = 0; } else { $d = $dist($c); }
+            if ($d >= $soft) continue;
+            $alpha = $d < $hard ? 127 : (int) round(127 * ($soft - $d) / ($soft - $hard));
+            imagesetpixel($img, $x, $y, imagecolorallocatealpha($img, ($c >> 16) & 0xFF, ($c >> 8) & 0xFF, $c & 0xFF, max((($c >> 24) & 0x7F), $alpha)));
+            if ($d >= $hard) continue;
+            if ($x > 0) $stack[] = $i - 1;
+            if ($x < $w - 1) $stack[] = $i + 1;
+            if ($y > 0) $stack[] = $i - $w;
+            if ($y < $h - 1) $stack[] = $i + $w;
+        }
+        return $img;
+    }
+
+    /** A pale background tinted with the products' main colour. */
+    private function tint(array $items): array
+    {
+        [$r, $g, $b, $n] = [0, 0, 0, 0];
+        foreach ($items as $img) {
+            [$w, $h] = [imagesx($img), imagesy($img)];
+            $step = max(1, (int) (max($w, $h) / 80));
+            for ($y = 0; $y < $h; $y += $step) {
+                for ($x = 0; $x < $w; $x += $step) {
+                    $c = imagecolorat($img, $x, $y);
+                    if ((($c >> 24) & 0x7F) > 40) continue;
+                    [$pr, $pg, $pb] = [($c >> 16) & 0xFF, ($c >> 8) & 0xFF, $c & 0xFF];
+                    if (max($pr, $pg, $pb) - min($pr, $pg, $pb) < 60) continue;
+                    $r += $pr; $g += $pg; $b += $pb; $n++;
+                }
+            }
+        }
+        if (! $n) return [244, 241, 234];
+        $mix = fn ($v) => (int) round(255 * 0.84 + ($v / $n) * 0.16);
+        return [$mix($r), $mix($g), $mix($b)];
+    }
+
     /** Cover made of up to 3 product images side by side on a 1440x857 canvas. */
     private function storeComposite(array $cover, string $dir, array &$stored): string
     {
         [$w, $h] = [1440, 857];
         $canvas = imagecreatetruecolor($w, $h);
-        $hex = ltrim($cover['background'] ?? '#ffffff', '#');
-        imagefill($canvas, 0, 0, imagecolorallocate($canvas, hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))));
-        imagealphablending($canvas, true);
-        $items = array_slice($cover['compose'] ?? [], 0, 3);
-        $pad = 48; $gap = 32;
-        $slot = (int) floor(($w - 2 * $pad - $gap * (count($items) - 1)) / max(1, count($items)));
-        foreach ($items as $i => $ref) {
+        $items = [];
+        foreach (array_slice($cover['compose'] ?? [], 0, 3) as $ref) {
             $img = @imagecreatefromstring($this->load($ref, $dir));
-            if (! $img) continue;
-            $img = $this->trim($img);
+            if ($img) $items[] = $this->trim($this->cutout($img));
+        }
+        $hex = ltrim($cover['background'] ?? '', '#');
+        [$r, $g, $b] = strlen($hex) === 6
+            ? [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))]
+            : $this->tint($items);
+        imagefill($canvas, 0, 0, imagecolorallocate($canvas, $r, $g, $b));
+        imagealphablending($canvas, true);
+        $pad = 56; $gap = 24;
+        $slot = (int) floor(($w - 2 * $pad - $gap * (count($items) - 1)) / max(1, count($items)));
+        foreach ($items as $i => $img) {
             $scale = min($slot / imagesx($img), ($h - 2 * $pad) / imagesy($img));
             $dw = (int) round(imagesx($img) * $scale); $dh = (int) round(imagesy($img) * $scale);
             imagecopyresampled($canvas, $img, $pad + $i * ($slot + $gap) + (int) (($slot - $dw) / 2), (int) (($h - $dh) / 2), 0, 0, $dw, $dh, imagesx($img), imagesy($img));

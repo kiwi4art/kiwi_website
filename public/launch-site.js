@@ -100,6 +100,7 @@
   }
   const p=model.projects.find(x=>x.id===(control.dataset.detail||detailId));
   if(!p)return;
+  if(control.hasAttribute('data-detail')&&R.feed){R.feed(R.gallery(p),0,{title:p.title,href:toContact(p.category)});return;}
   const max=R.gallery(p).length;
   slide=control.hasAttribute('data-slide')?(slide+(control.dataset.slide==='next'?1:max-1))%max:0;
   renderDetail(p,control);

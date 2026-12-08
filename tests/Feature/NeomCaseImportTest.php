@@ -142,4 +142,25 @@ class NeomCaseImportTest extends TestCase
         $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertFailed();
         $this->assertSame(0, PortfolioProject::count());
     }
+
+    public function test_remote_product_on_white_becomes_transparent_cutout(): void
+    {
+        $img = imagecreatetruecolor(600, 800);
+        imagefill($img, 0, 0, imagecolorallocate($img, 255, 255, 255));
+        imagefilledrectangle($img, 200, 200, 400, 600, imagecolorallocate($img, 200, 30, 30));
+        ob_start(); imagepng($img); $png = ob_get_clean(); imagedestroy($img);
+        Http::fake(['neom-gardens.com/*' => Http::response($png, 200, ['Content-Type' => 'image/png'])]);
+        $u = 'https://neom-gardens.com/storage/private-label/partners/products/';
+        $m = $this->manifest(['slug' => 'neom-partner-y', 'cover' => ['compose' => [$u.'a.png']],
+            'gallery' => [['image' => $u.'a.png', 'label' => 'A']], 'sections' => []]);
+        $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertSuccessful();
+        $p = PortfolioProject::where('slug', 'neom-partner-y')->firstOrFail();
+        $this->assertTrue($p->gallery[0]['cutout']);
+        $out = imagecreatefromstring(Storage::disk('public')->get($p->gallery[0]['image']));
+        $this->assertSame(127, (imagecolorat($out, 0, 0) >> 24) & 0x7F, 'corner should be transparent');
+        $mid = imagecolorat($out, intdiv(imagesx($out), 2), intdiv(imagesy($out), 2));
+        $this->assertSame(0, ($mid >> 24) & 0x7F, 'product should stay opaque');
+        $cover = imagecreatefromstring(Storage::disk('public')->get($p->cover));
+        $this->assertNotSame(0xFFFFFF, imagecolorat($cover, 2, 2) & 0xFFFFFF, 'cover background is tinted, not white');
+    }
 }

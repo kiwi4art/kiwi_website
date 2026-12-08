@@ -49,5 +49,44 @@ const LaunchData=(()=>{
   return '<div class="compare-block"><div class="compare-media" style="--split:50%">'+img({src:after},'شكل العبوة بعد التصميم',{attributes:'width="900" height="540"'})+'<div class="compare-before">'+img({src:before},'شكل العبوة قبل التصميم',{attributes:'width="900" height="540"'})+'</div><span class="compare-tag compare-tag-before">قبل</span><span class="compare-tag compare-tag-after">بعد</span><i aria-hidden="true"></i><input type="range" dir="rtl" class="compare-input" min="0" max="100" value="50" aria-label="مساحة ظهور صورة قبل التصميم"></div><p>حرّك المؤشر لتشوف الفرق.</p></div>';
  }
  document.addEventListener('input',e=>{if(e.target.matches('.compare-input')){e.target.parentElement.style.setProperty('--split',e.target.value+'%');e.target.setAttribute('aria-valuetext',e.target.value+'٪ لصورة قبل');}});
- return {esc,present,slug,imageSrc,videoSrc,load,empty,caseHref,gallery,img,media,beforeAfter};
+
+ let feedEl,feedObs,muted=true,feedBack=false;
+ function feedPlay(){
+  if(!feedEl?.open)return;
+  const list=feedEl.querySelector('.feed-list'),h=list.clientHeight||1,i=Math.round(list.scrollTop/h);
+  list.querySelectorAll('.feed-item').forEach((it,k)=>{
+   const v=it.querySelector('video');
+   if(v){if(k===i){v.muted=muted;v.preload='auto';v.play().catch(()=>{});}else{v.pause();if(Math.abs(k-i)===1)v.preload='auto';}}
+  });
+  const n=feedEl.querySelector('.feed-count');if(n)n.textContent=(i+1)+' / '+list.children.length;
+  feedEl.querySelector('.feed-sound').hidden=!list.children[i]?.querySelector('video');
+ }
+ function feedClose(){if(!feedEl?.open)return;feedEl.querySelectorAll('video').forEach(v=>v.pause());feedEl.close();}
+ function feed(items,start=0,{title='',href='',cta='اطلب تصميم مشابه'}={}){
+  items=items.filter(m=>imageSrc(m?.src));if(!items.length)return;
+  if(!feedEl){
+   feedEl=document.createElement('dialog');feedEl.className='feed';feedEl.setAttribute('aria-label','معرض الأعمال');
+   feedEl.innerHTML='<div class="feed-bar"><span class="feed-count" aria-live="polite"></span><button type="button" class="feed-sound" aria-pressed="false">تشغيل الصوت</button><button type="button" class="feed-close" aria-label="إغلاق">✕</button></div><div class="feed-list" tabindex="0"></div>';
+   document.body.append(feedEl);
+   const list=feedEl.querySelector('.feed-list');
+   let t;list.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(feedPlay,90);},{passive:true});
+   feedEl.querySelector('.feed-close').addEventListener('click',feedClose);
+   feedEl.querySelector('.feed-sound').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent=muted?'تشغيل الصوت':'كتم الصوت';e.currentTarget.setAttribute('aria-pressed',String(!muted));feedPlay();});
+   list.addEventListener('click',e=>{const v=e.target.closest('.feed-media video');if(v){if(v.paused)v.play().catch(()=>{});else v.pause();}});
+   feedEl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();list.scrollBy({top:(e.key==='ArrowDown'?1:-1)*list.clientHeight,behavior:'smooth'});}});
+   feedEl.addEventListener('close',()=>{feedEl.querySelectorAll('video').forEach(v=>v.pause());document.body.classList.remove('feed-open');if(feedBack){feedBack=false;history.back();}});
+   addEventListener('popstate',()=>{if(feedEl.open){feedBack=false;feedClose();}});
+  }
+  const list=feedEl.querySelector('.feed-list');
+  list.innerHTML=items.map((m,k)=>{
+   const video=videoSrc(m.video),label=m.label||title;
+   return '<section class="feed-item'+(m.cutout===true?' is-cutout':'')+'"><div class="feed-media">'+(video?'<video muted loop playsinline preload="'+(k===start?'auto':'none')+'" poster="'+esc(m.src)+'" aria-label="'+esc(label)+'"><source src="'+esc(video)+'" type="video/mp4"></video>':img(m,label,{eager:Math.abs(k-start)<2,sizes:'(max-width: 767px) 100vw, 480px'}))+'</div>'+
+    '<div class="feed-caption">'+(title?'<b>'+esc(title)+'</b>':'')+(label&&label!==title?'<p>'+esc(label)+'</p>':'')+(href?'<a class="btn primary" href="'+esc(href)+'">'+esc(cta)+'</a>':'')+'</div></section>';
+  }).join('');
+  document.body.classList.add('feed-open');
+  feedEl.showModal();
+  if(!feedBack){history.pushState({feed:1},'',location.href);feedBack=true;}
+  requestAnimationFrame(()=>{list.scrollTop=start*list.clientHeight;feedPlay();list.focus({preventScroll:true});});
+ }
+ return {esc,present,slug,imageSrc,videoSrc,load,empty,caseHref,gallery,img,media,beforeAfter,feed};
 })();

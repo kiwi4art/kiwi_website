@@ -17,16 +17,18 @@
           "label": "فيديو 3D: النكهات التسعة"
         },
         {
-          "image": "packaging-nine-flavours.jpg",
-          "label": "تسع نكهات، علبة 300 غ"
+          "image": "packaging-3d-tin300-sumac.jpg",
+          "label": "موكاب 3D: علبة 300 غ بنكهة السماق"
         },
         {
-          "image": "packaging-tin-sumac.jpg",
-          "label": "نكهة السماق"
+          "image": "packaging-tin300-olive-oil.webp",
+          "label": "علبة 300 غ: بزيت الزيتون",
+          "cutout": true
         },
         {
-          "image": "packaging-tin-olive.jpg",
-          "label": "بزيت الزيتون"
+          "image": "packaging-tin400-olive-oil.webp",
+          "label": "علبة 400 غ: بزيت الزيتون",
+          "cutout": true
         },
         {
           "image": "packaging-poster-bounce.jpg",
@@ -34,12 +36,24 @@
           "label": "فيديو 3D: العلبة بتنط بين النكهات"
         },
         {
-          "image": "packaging-tin-chicken.jpg",
-          "label": "نكهة الدجاج"
+          "image": "packaging-tin300-lemon.webp",
+          "label": "علبة 300 غ: بنكهة الليمون",
+          "cutout": true
         },
         {
-          "image": "packaging-tin-antioch.jpg",
-          "label": "نكهة أنطاكية"
+          "image": "packaging-tin400-lemon.webp",
+          "label": "علبة 400 غ: بنكهة الليمون",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin300-hot-pepper.webp",
+          "label": "علبة 300 غ: بالفلفل الحار",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin400-hot-pepper.webp",
+          "label": "علبة 400 غ: بالفلفل الحار",
+          "cutout": true
         },
         {
           "image": "packaging-poster-rain.jpg",
@@ -47,9 +61,49 @@
           "label": "فيديو 3D: مطر العلب"
         },
         {
+          "image": "packaging-tin300-sumac.webp",
+          "label": "علبة 300 غ: بنكهة السماق",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin400-sumac.webp",
+          "label": "علبة 400 غ: بنكهة السماق",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin300-pomegranate.webp",
+          "label": "علبة 300 غ: بدبس الرمان",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin400-pomegranate.webp",
+          "label": "علبة 400 غ: بدبس الرمان",
+          "cutout": true
+        },
+        {
           "image": "packaging-poster-switch.jpg",
           "video": "videos/packaging-tin-switch.mp4",
           "label": "فيديو 3D: تبديل النكهات"
+        },
+        {
+          "image": "packaging-tin300-antioch.webp",
+          "label": "علبة 300 غ: وصفة أنطاكية",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin300-chicken.webp",
+          "label": "علبة 300 غ: بنكهة الدجاج",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin300-curry.webp",
+          "label": "علبة 300 غ: بنكهة الكاري",
+          "cutout": true
+        },
+        {
+          "image": "packaging-tin300-cabbage.webp",
+          "label": "ملفوف محشي، علبة 300 غ",
+          "cutout": true
         },
         {
           "image": "packaging-poster-spin.jpg",
@@ -57,8 +111,14 @@
           "label": "فيديو 3D: العلبة من كل الجهات"
         },
         {
-          "image": "packaging-bottles.jpg",
-          "label": "عبوات دبس الرمان والخل"
+          "image": "packaging-bottle-pomegranate-molasses.webp",
+          "label": "دبس الرمان 340 غ",
+          "cutout": true
+        },
+        {
+          "image": "packaging-bottle-apple-vinegar.webp",
+          "label": "خل التفاح 500 مل",
+          "cutout": true
         }
       ],
       "sections": []

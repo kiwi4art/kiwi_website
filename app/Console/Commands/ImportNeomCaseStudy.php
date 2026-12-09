@@ -118,8 +118,8 @@ class ImportNeomCaseStudy extends Command
                     ? $this->storeComposite($p['cover'], $dir, $stored)
                     : $store($p['cover'], 'cover'),
                 'gallery' => collect($p['gallery'] ?? [])->map(fn ($g) => array_filter([
-                    'image' => $this->isRemote($g['image']) ? $this->storeCutout($g['image'], $dir, $stored) : $store($g['image'], 'gallery'),
-                    'cutout' => $this->isRemote($g['image']) ? true : null,
+                    'image' => $this->isCutout($g) ? $this->storeCutout($g['image'], $dir, $stored) : $store($g['image'], 'gallery'),
+                    'cutout' => $this->isCutout($g) ? true : null,
                     'video' => isset($g['video']) ? $this->storeVideo($dir.'/'.$g['video'], $stored) : null,
                     'label' => $g['label'] ?? '',
                 ], fn ($v) => $v !== null))->all(),
@@ -137,6 +137,12 @@ class ImportNeomCaseStudy extends Command
             $this->deleteVariants($stored);
             throw $e;
         }
+    }
+
+    /** Product mockups (remote partner images, or local ones marked "cutout") are kept as transparent cut-outs. */
+    private function isCutout(array $g): bool
+    {
+        return $this->isRemote($g['image']) || ! empty($g['cutout']);
     }
 
     private function isRemote(string $ref): bool

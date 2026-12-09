@@ -61,3 +61,12 @@ button.case-tile.is-cutout img{object-fit:contain;padding:8%;background:radial-g
 .feed-hint-arrow{display:block;animation:feed-hint 1.1s ease-in-out infinite}
 @keyframes feed-hint{0%,100%{transform:translateY(6px);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.feed-hint-arrow{animation:none}}
+.feed-next{justify-self:center;order:-1;margin-bottom:.3rem;width:46px;height:46px;border-radius:50%;border:1px solid #fff6;background:#0005;color:#fff;display:grid;place-items:center;cursor:pointer;animation:feed-next 1.4s ease-in-out infinite}
+@keyframes feed-next{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.feed-next{animation:none}}
+.feed-item.is-cutout .feed-next{color:#fff}
+.feed-progress{position:absolute;top:calc(max(.7rem,env(safe-area-inset-top)) + 52px);inset-inline:1rem;height:4px;border-radius:4px;background:#fff4;z-index:2;cursor:pointer;direction:ltr;overflow:hidden}
+.feed-progress::before{content:"";position:absolute;inset:-12px 0}
+.feed-progress i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .25s linear}
+.feed-time{position:absolute;top:calc(max(.7rem,env(safe-area-inset-top)) + 62px);left:1rem;z-index:2;font-size:.8rem;color:#fff;opacity:.85;text-shadow:0 1px 2px #000a}
+.feed-item{position:relative}

@@ -12,7 +12,7 @@ class PortfolioController extends Controller
 {
     public static function src(?string $path): ?string
     {
-        if (!$path || !preg_match('#^portfolio/[a-f0-9-]{36}-(480|960|1440)\.webp$#D', $path)) return null;
+        if (!$path || !preg_match('#^portfolio/[a-f0-9-]{36}-(480|960|1440|2560)\.webp$#D', $path)) return null;
         return Storage::disk('public')->exists($path) ? '/storage/'.$path : null;
     }
 
@@ -33,9 +33,14 @@ class PortfolioController extends Controller
     /** srcset for a /storage/...-1440.webp src. Uses stored widths when known; otherwise reads each variant. */
     private static function srcset(string $src, ?PortfolioImageMeta $meta = null): string
     {
-        return collect([480,960,1440])->map(function ($w) use ($src, $meta) {
+        return collect([480,960,1440,2560])->map(function ($w) use ($src, $meta) {
             $path = preg_replace('/-1440\.webp$/', "-{$w}.webp", substr($src,9));
             if (!self::src($path)) return null;
+            if ($w === 2560) {
+                // Meta holds the 1440 size; the wide variant's real width comes from its header.
+                $dim = @getimagesize(Storage::disk('public')->path($path));
+                return $dim && $dim[0] > 1440 ? ['src'=>'/storage/'.$path, 'width'=>$dim[0]] : null;
+            }
             if ($meta?->width) return ['src'=>'/storage/'.$path, 'width'=>min($w, $meta->width)];
             $dim = @getimagesizefromstring(Storage::disk('public')->get($path));
             return $dim ? ['src'=>'/storage/'.$path, 'width'=>$dim[0]] : null;

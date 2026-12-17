@@ -364,7 +364,7 @@ class ImportNeomCaseStudy extends Command
                 continue;
             }
             if (! preg_match('#^portfolio/[a-f0-9-]{36}-1440\.webp$#D', (string) $path)) continue;
-            Storage::disk('public')->delete(array_map(fn ($w) => preg_replace('/-1440\.webp$/', "-{$w}.webp", $path), [480, 960, 1440]));
+            Storage::disk('public')->delete(array_map(fn ($w) => preg_replace('/-1440\.webp$/', "-{$w}.webp", $path), [480, 960, 1440, 2560]));
         }
     }
 }

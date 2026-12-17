@@ -26,7 +26,8 @@ class PortfolioImage
         $base = 'portfolio/'.Str::uuid();
         $paths = [];
         try {
-            foreach ([480,960,1440] as $limit) {
+            // 2560 only for sources wider than 1440, so wide slots (the featured card) stay sharp on large and retina screens.
+            foreach ($size[0] > 1440 ? [480,960,1440,2560] : [480,960,1440] as $limit) {
                 $width = min($limit,$size[0]); $height = max(1, (int) round($width*$size[1]/$size[0]));
                 $canvas = imagecreatetruecolor($width,$height);
                 imagealphablending($canvas,false); imagesavealpha($canvas,true);

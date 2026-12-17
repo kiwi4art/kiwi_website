@@ -97,7 +97,7 @@
   q('proofStats').innerHTML=stats.map(s=>'<span><b>'+E(s.value)+'</b> '+E(s.label)+'</span>').join('');
   // Work: one featured story, three cards, then a link to everything.
   q('work').hidden=!projects.length;
-  q('workFeature').innerHTML=featured?tile(featured,{cls:'kh-feature kw-reveal',feature:true,sizes:'(max-width: 767px) 100vw, 1240px'}):'';
+  q('workFeature').innerHTML=featured?tile(featured,{cls:'kh-feature kw-reveal',feature:true,sizes:'(max-width: 767px) 100vw, 94vw'}):'';
   q('workRow').innerHTML=rest.slice(0,3).map(p=>tile(p)).join('');
   q('workAll').textContent='كل الأعمال ('+count.format(projects.length)+') ←';
   q('packages').hidden=!model.packs.length;

@@ -64,6 +64,19 @@ class PortfolioImageColorTest extends TestCase
         $this->assertSame([1440, 720], [$meta->width, $meta->height]);
     }
 
+    public function test_wide_source_gets_a_2560_variant_in_the_srcset(): void
+    {
+        $cover = PortfolioImage::storeBytes($this->png(3000, 1500, [40, 90, 30]), 'cover');
+        $wide = str_replace('-1440.webp', '-2560.webp', $cover);
+        Storage::disk('public')->assertExists($wide);
+        $this->project(['cover' => $cover]);
+        $srcset = $this->getJson('/api/portfolio')->assertOk()->json('projects.0.gallery.0.srcset');
+        $this->assertStringEndsWith('/storage/'.$cover.' 1440w, /storage/'.$wide.' 2560w', $srcset);
+
+        $small = PortfolioImage::storeBytes($this->png(1200, 600, [1, 2, 3]), 'cover');
+        Storage::disk('public')->assertMissing(str_replace('-1440.webp', '-2560.webp', $small));
+    }
+
     public function test_transparent_cutout_leans_to_paper_colour(): void
     {
         $path = PortfolioImage::storeBytes($this->png(400, 400, [0, 0, 0], 127), 'gallery');

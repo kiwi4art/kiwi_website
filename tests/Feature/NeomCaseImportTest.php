@@ -56,7 +56,7 @@ class NeomCaseImportTest extends TestCase
         $this->assertMatchesRegularExpression('#^portfolio/[a-f0-9-]{36}-1440\.webp$#', $p->cover);
         $this->assertCount(1, $p->gallery);
         $this->assertCount(1, $p->sections[0]['images']);
-        $this->assertCount(9, Storage::disk('public')->allFiles());
+        $this->assertCount(12, Storage::disk('public')->allFiles());
     }
 
     public function test_published_project_is_never_touched(): void
@@ -73,9 +73,9 @@ class NeomCaseImportTest extends TestCase
         $m = $this->manifest();
         $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertSuccessful();
         $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true])->assertSuccessful();
-        $this->assertCount(9, Storage::disk('public')->allFiles());
+        $this->assertCount(12, Storage::disk('public')->allFiles());
         $this->artisan('kiwi:import-neom-case', ['--manifest' => $m, '--apply' => true, '--refresh' => true])->assertSuccessful();
-        $this->assertCount(9, Storage::disk('public')->allFiles());
+        $this->assertCount(12, Storage::disk('public')->allFiles());
     }
 
     public function test_missing_file_fails_before_writing(): void

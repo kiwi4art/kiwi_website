@@ -66,7 +66,7 @@ $renderCase = static function (PortfolioProject $project) use ($read, $web, $can
     $html = preg_replace_callback('/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*(")/', fn ($m) => $m[1].$publicUrl.$m[2], $html);
     $asset = PortfolioController::src($project->cover);
     $srcset = [];
-    foreach ([480, 960, 1440] as $width) {
+    foreach ([480, 960, 1440, 2560] as $width) {
         $candidate = preg_replace('/-1440\.webp$/', '-'.$width.'.webp', $project->cover);
         if (!PortfolioController::src($candidate)) continue;
         $dims = @getimagesize(\Illuminate\Support\Facades\Storage::disk('public')->path($candidate));

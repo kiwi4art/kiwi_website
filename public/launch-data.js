@@ -41,6 +41,9 @@ const LaunchData=(()=>{
  const caseHref=p=>'/work/'+encodeURIComponent(slug(p.slug||p.id))+'/';
  const gallery=p=>{
   const g=(Array.isArray(p?.gallery)?p.gallery:[]).filter(x=>imageSrc(x?.src));
+  // Video projects: the feed is videos only, so it never opens on a still (the cover is already on the card).
+  const v=p?.category==='social'?g.filter(x=>x.video):[];
+  if(v.length)return v;
   if(g.length)return g;
   const src=imageSrc(p?.cover);
   return src?[{src,label:p.title,...(hex(p.coverColor)?{color:hex(p.coverColor)}:{})}]:[];

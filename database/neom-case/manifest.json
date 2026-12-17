@@ -169,6 +169,11 @@
       "cover": "cover-social.jpg",
       "gallery": [
         {
+          "image": "social-leaf-to-tin.jpg",
+          "label": "ورقة، حشوة، لفّة… وبعدها العلبة",
+          "video": "videos/social-leaf-to-tin.mp4"
+        },
+        {
           "image": "social-pov-tower.jpg",
           "label": "ريل POV: برج ورق العنب",
           "video": "videos/social-pov-tower.mp4"

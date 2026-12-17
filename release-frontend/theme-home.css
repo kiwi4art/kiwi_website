@@ -216,3 +216,15 @@
  body.modal-open .kh-sticky,body.feed-open .kh-sticky,body.kh-at-contact .kh-sticky{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s var(--kw-ease),opacity .3s,visibility 0s .3s}
 }
 @media(prefers-reduced-motion:reduce){.kh-sticky{transition:none!important}}
+/* Featured card: keep the mockup clear; darken only the corner behind the text. */
+.kh-feature .kh-body{background:linear-gradient(to top,rgba(17,22,12,.9) 0%,rgba(17,22,12,.72) 38%,rgba(17,22,12,0) 100%);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+@media (min-width:768px){
+ .kh-feature .kh-body{inset:auto 0 0 auto;width:min(620px,58%);padding:9rem clamp(1.25rem,3.5vw,2.75rem) clamp(1.25rem,3.5vw,2.5rem) 6rem;background:radial-gradient(ellipse 100% 100% at 100% 100%,rgba(17,22,12,.88) 0%,rgba(17,22,12,.7) 42%,rgba(17,22,12,0) 78%)}
+}
+@media (max-width:767px){
+ /* Phone: show the whole mockup on top, text on the dark panel below, no overlay on the image. */
+ .kh-feature{height:auto}
+ .kh-feature .kh-media{position:relative;inset:auto;aspect-ratio:5/3}
+ .kh-feature .kh-media img{object-position:50% 50%}
+ .kh-feature .kh-body{position:relative;inset:auto;width:auto;padding:1.1rem 1.25rem 1.35rem;background:var(--kw-forest);text-shadow:none}
+}

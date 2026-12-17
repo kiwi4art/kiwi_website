@@ -105,7 +105,7 @@ class KiwiStagingTest extends TestCase
     public function test_empty_portfolio_hides_work_links_and_shows_empty_state(): void
     {
         $home = $this->get('/')->assertOk();
-        $home->assertDontSee('href="/work/">أعمالنا</a>', false)->assertDontSee('استكشف أعمالنا');
+        $home->assertDontSee('href="/work/">أعمالنا</a>', false)->assertDontSee('شوف أعمالنا');
         $home->assertSee('<a class="btn primary" href="/#services">شوف خدماتنا</a>', false);
         $this->get('/contact')->assertDontSee('href="/work/">أعمالنا</a>', false);
 
@@ -121,7 +121,7 @@ class KiwiStagingTest extends TestCase
         Storage::fake('public');
         $this->publishProject();
 
-        $this->get('/')->assertSee('href="/work/">أعمالنا</a>', false)->assertSee('<a class="btn primary" href="/work/">استكشف أعمالنا</a>', false)->assertDontSee('شوف خدماتنا');
+        $this->get('/')->assertSee('href="/work/">أعمالنا</a>', false)->assertSee('<a class="btn primary" href="/work/">شوف أعمالنا</a>', false)->assertDontSee('شوف خدماتنا');
         $this->get('/work')->assertDontSee('عم نجهّز الأعمال المنشورة')->assertDontSee('<meta name="robots"', false);
     }
 

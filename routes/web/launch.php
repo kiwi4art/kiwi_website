@@ -19,7 +19,7 @@ $web = static function (string $html, int $status = 200) use ($indexable, $canon
     if (! PortfolioController::hasPublicProjects()) {
         // No published work yet: hide the work link and send the hero CTA to the services section.
         $html = str_replace('<a href="/work/">أعمالنا</a>', '', $html);
-        $html = str_replace('<a class="btn primary" href="/work/">استكشف أعمالنا</a>', '<a class="btn primary" href="/#services">شوف خدماتنا</a>', $html);
+        $html = str_replace('<a class="btn primary" href="/work/">شوف أعمالنا</a>', '<a class="btn primary" href="/#services">شوف خدماتنا</a>', $html);
     }
     $locations = config('kiwi_launch.locations', []);
     $cities = array_column($locations, 'city');

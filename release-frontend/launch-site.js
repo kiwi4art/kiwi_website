@@ -9,43 +9,97 @@
  let model=R.empty(), active='all', detailId=null, slide=0, opener=null;
  const emptyWork=q('cards')?.querySelector('.work-empty')?.outerHTML||'<div class="empty"><a class="btn ghost" href="/contact/?service=packaging">احكِ معنا عن مشروعك</a></div>';
  const picture=p=>R.gallery(p)[0];
- const art=(p,eager)=>picture(p)?'<div class="art art-photo shot-'+E(['label','jar','web','motion','social','identity','poster','brochure'].includes(p.art)?p.art:'general')+'">'+R.img(picture(p),p.title,{eager,attributes:'class="art-img" width="900" height="540"'})+'</div>':'';
  const categoryName=k=>model.categories.find(c=>c.id===k)?.name||'';
- const clientName=p=>model.clients.find(c=>c.id===p.caseStudy?.clientId)?.name||'';
  const currentId=k=>model.categories.find(c=>c.id===k||toFilter(c.id)===k)?.id||'all';
  const covers=()=>model.projects.filter(p=>picture(p));
+ // Titles look like "Sabah | لصاقات خط منتجات بعلامة خاصة": brand big, the rest smaller.
+ const splitTitle=t=>{t=String(t||'');const i=t.indexOf(' | ');return i>0?[t.slice(0,i).trim(),t.slice(i+3).trim()]:[t,''];};
+ const latinName=s=>/^[A-Za-z0-9][A-Za-z0-9 '’&.-]{0,40}$/.test(s);
+ // Client brands named in the published work: the brand part of "Brand | ..." titles, plus the Latin brand names
+ // listed after the colon in round-up summaries ("...حدائق نيوم: AL SAWSAN، Orient Gardens، ..."), plus visible clients.
+ function brands(){
+  const seen=new Map(),add=n=>{n=String(n||'').trim().replace(/[.،]$/,'');if(n&&!seen.has(n.toLowerCase()))seen.set(n.toLowerCase(),n);};
+  const projects=covers();
+  for(const p of projects){const [b,rest]=splitTitle(p.title);if(rest)add(b);}
+  for(const p of projects){
+   if(splitTitle(p.title)[1])continue;
+   const list=String(p.summary||'').split(':')[1];
+   if(list)list.split(/[،,]/).map(x=>x.trim().replace(/\.$/,'')).filter(latinName).forEach(add);
+  }
+  for(const c of model.clients)if(R.present(c.name))add(c.name);
+  return [...seen.values()];
+ }
+ const pictureTag=(p,opts)=>picture(p)?R.img(picture(p),opts.alt||'',{eager:!!opts.eager,sizes:opts.sizes,attributes:'width="960" height="1200"'}):'';
+ // One card style for home and /work/: image fills the box, text sits on a dark gradient.
+ function tile(p,{cls='kh-card',eager=false,sizes='(max-width: 767px) 270px, (max-width: 1100px) 31vw, 400px',feature=false,hidden=false}={}){
+  const caseLink=p.category==='labels',[brand,rest]=splitTitle(p.title);
+  const chips=feature?String(p.caseStudy?.services||'').split(/[،,]/).map(x=>x.trim()).filter(R.present).slice(0,3):[];
+  const open=caseLink?'<a href="'+E(R.caseHref(p))+'"':'<button type="button" data-detail="'+E(p.id)+'"';
+  return open+' class="'+cls+' kw-zoom"'+(hidden?' hidden':'')+'><span class="kh-media'+(eager?'':' kw-ph')+'">'+pictureTag(p,{eager,sizes})+'</span><span class="kh-body">'+
+   '<span class="kh-cat">'+E(categoryName(p.category))+'</span><strong class="kh-brand"><bdi>'+E(brand)+'</bdi></strong>'+(rest?'<span class="kh-sub">'+E(rest)+'</span>':'')+
+   (chips.length?'<span class="kh-chips">'+chips.map(c=>'<span>'+E(c)+'</span>').join('')+'</span>':'')+
+   '<span class="kh-go">'+(caseLink?(feature?'اقرأ القصة':'اقرأ دراسة الحالة'):'شوف التفاصيل')+'</span></span>'+(caseLink?'</a>':'</button>');
+ }
+ const ordered=list=>{const f=list.find(p=>p.id===model.featuredId);return f?[f,...list.filter(p=>p!==f)]:list;};
+ function serviceLinks(projects){
+  const totals=new Map();for(const p of projects)totals.set(p.category,(totals.get(p.category)||0)+1);
+  for(const a of document.querySelectorAll('#services a[href^="/work/?filter="]'))a.hidden=!totals.get(currentId(new URL(a.href).searchParams.get('filter')));
+  return totals;
+ }
+ // The eager (possible LCP) card skips the .kw-ph fade-in so it paints as soon as it decodes.
+ const PAGE=6;let shown=PAGE;
  function renderWork(){
   if(!q('filters'))return;
-  const projects=covers(), totals=new Map(model.categories.map(c=>[c.id,0]));
-  for(const p of projects)totals.set(p.category,(totals.get(p.category)||0)+1);
+  const projects=covers(), totals=serviceLinks(projects);
   if(active!=='all'&&!totals.get(active))active='all';
-  for(const a of document.querySelectorAll('#services a[href^="/work/?filter="]'))a.hidden=!totals.get(currentId(new URL(a.href).searchParams.get('filter')));
   const prev=document.activeElement?.dataset?.filter;
   q('filters').hidden=!projects.length;
-  q('filters').innerHTML=[{id:'all',name:'الكل'},...model.categories.filter(c=>totals.get(c.id))].map(c=>'<button class="pill" data-filter="'+E(c.id)+'" aria-pressed="'+(active===c.id)+'">'+E(c.name)+' <span class="pill-count">('+count.format(c.id==='all'?projects.length:totals.get(c.id))+')</span></button>').join('');
+  q('filters').innerHTML=[{id:'all',name:'الكل'},...model.categories.filter(c=>totals.get(c.id))].map(c=>'<button class="pill" data-filter="'+E(c.id)+'" aria-pressed="'+(active===c.id)+'">'+E(c.name)+' <span class="pill-count">'+count.format(c.id==='all'?projects.length:totals.get(c.id))+'</span></button>').join('');
   if(prev)q('filters').querySelector('[data-filter="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});
-  const match=projects.filter(p=>active==='all'||p.category===active), featured=match.find(p=>p.id===model.featuredId);
-  const ordered=featured?[featured,...match.filter(p=>p!==featured)]:match;
-  const regular=ordered.length-(featured?1:0), aboveFold=location.pathname.replace(/\/$/,'')==='/work';
-  q('cards').innerHTML=ordered.map((p,i)=>{
-   const caseLink=p.category==='labels',who=clientName(p),highlight=p===featured,wide=regular%2===1&&i===ordered.length-1;
-   const tag=caseLink?'<a href="'+E(R.caseHref(p))+'"':'<button type="button" data-detail="'+E(p.id)+'"';
-   return tag+' class="card '+(highlight?'featured-card':wide?'wide-card':'')+'">'+art(p,aboveFold&&i===0)+'<span class="card-info">'+(highlight?'<span class="feature-label">عمل مميّز</span>':'')+'<span class="tag">'+E(categoryName(p.category))+'</span><strong>'+E(p.title)+'</strong>'+(who?'<span class="client">'+E(who)+'</span>':'')+'<span class="card-more">'+(caseLink?'اقرأ دراسة الحالة':'شوف التفاصيل')+'</span></span>'+(caseLink?'</a>':'</button>');
-  }).join('');
-  if(q('home'))q('work').hidden=!projects.length;
-  else if(!projects.length)q('cards').innerHTML=emptyWork;
+  const list=ordered(projects.filter(p=>active==='all'||p.category===active));
+  q('cards').innerHTML=list.map((p,i)=>tile(p,{eager:i===0,hidden:i>=shown,sizes:'(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 46vw, 400px'})).join('');
+  const more=q('loadMore');
+  if(more){more.hidden=list.length<=shown;more.textContent='حمّل أكتر ('+count.format(Math.max(0,list.length-shown))+')';}
+  if(!projects.length)q('cards').innerHTML=emptyWork;
  }
+ q('loadMore')?.addEventListener('click',()=>{
+  const first=q('cards').querySelector('[hidden]');
+  shown=Infinity;q('cards').querySelectorAll('[hidden]').forEach(c=>c.hidden=false);q('loadMore').hidden=true;
+  first?.focus({preventScroll:false});
+ });
  function renderHome(){
   if(!q('home'))return;
-  const logos=model.clients.filter(c=>R.imageSrc(c.logo)&&R.present(c.name)), quotes=model.clients.filter(c=>R.present(c.quote)&&R.present(c.person)&&R.present(c.name)).slice(0,3);
+  const projects=ordered(covers()),featured=projects[0],rest=projects.slice(1);
+  serviceLinks(projects);
+  // Hero stack: back cards get the next two covers, the front card the featured project.
+  const cards=q('heroStack').querySelectorAll('.kh-stack-card');
+  [rest[0],rest[1],featured].forEach((p,i)=>{
+   if(p)cards[i].innerHTML=pictureTag(p,{alt:p.title,eager:i===2,sizes:i===2?'(max-width: 899px) 180px, 320px':'(max-width: 899px) 135px, 240px'});
+  });
+  if(!featured)cards[2].innerHTML='<img src="/media/shelf-tall-720.webp?v=sleek2" width="1440" height="1080" alt="محاكاة رف: عبوة خضراء في الوسط بين عبوات محايدة" decoding="async">';
+  // Hard-coded fact: the Neom Gardens vine-leaves tin has nine flavours, one colour each (stated in its project summary).
+  const chip=q('heroChip');
+  if(featured?.id==='neom-gardens-packaging'){chip.textContent='9 نكهات بنظام ألوان واحد';chip.hidden=false;}
+  const names=brands();
+  q('heroFacts').innerHTML=(projects.length?'<li><b>'+count.format(projects.length)+'</b> مشروع منشور</li>':'')+(names.length?'<li><b>'+count.format(names.length)+'</b> علامة اشتغلنا معها</li>':'');
+  // Brand strip: client logos first (if the admin adds them), then names; the second copy only exists for the loop.
+  const logos=model.clients.filter(c=>R.imageSrc(c.logo)&&R.present(c.name)),hasLogo=n=>logos.some(c=>c.name.toLowerCase()===n.toLowerCase());
+  const items=[...logos.map(c=>'<span class="kh-logo">'+R.img({src:c.logo},c.name,{attributes:'width="112" height="40"'})+'</span>'),...names.filter(n=>!hasLogo(n)).map(n=>'<span><bdi>'+E(n)+'</bdi></span>')];
+  let line=items;while(line.length&&line.length<10)line=line.concat(items);
+  q('brandMarquee').innerHTML=items.length?'<div class="kw-marquee-track"><div class="kh-marquee-set">'+items.join('')+line.slice(items.length).join('').replace(/<span/g,'<span aria-hidden="true"')+'</div><div class="kh-marquee-set" aria-hidden="true">'+line.join('')+'</div></div>':'';
+  q('proof').classList.toggle('is-empty',!items.length);
+  const quotes=model.clients.filter(c=>R.present(c.quote)&&R.present(c.person)&&R.present(c.name)).slice(0,3);
   const stats=model.stats.filter(s=>R.present(s.label)&&typeof s.value==='number'&&Number.isFinite(s.value));
-  q('proof').hidden=!logos.length&&!quotes.length&&!stats.length;
-  q('clientLogos').hidden=!logos.length;
-  q('clientLogos').innerHTML=logos.map(c=>'<div class="client-logo">'+R.img({src:c.logo},c.name,{attributes:'width="112" height="54"'})+'</div>').join('');
+  q('proofMore').hidden=!quotes.length&&!stats.length;
   q('proofNotes').hidden=!quotes.length;
   q('proofNotes').innerHTML=quotes.map(c=>'<div class="proof-note"><blockquote><p>«'+E(c.quote)+'»</p></blockquote><div class="proof-credit">'+R.img({src:c.portrait},'',{attributes:'width="40" height="40"'})+'<strong>'+E(c.person)+'</strong><span>'+E(c.name)+'</span></div></div>').join('');
   q('proofStats').hidden=!stats.length;
   q('proofStats').innerHTML=stats.map(s=>'<span><b>'+E(s.value)+'</b> '+E(s.label)+'</span>').join('');
+  // Work: one featured story, three cards, then a link to everything.
+  q('work').hidden=!projects.length;
+  q('workFeature').innerHTML=featured?tile(featured,{cls:'kh-feature kw-reveal',feature:true,sizes:'(max-width: 767px) 100vw, 1240px'}):'';
+  q('workRow').innerHTML=rest.slice(0,3).map(p=>tile(p)).join('');
+  q('workAll').textContent='كل الأعمال ('+count.format(projects.length)+') ←';
   q('packages').hidden=!model.packs.length;
   q('packageCards').innerHTML=model.packs.map(p=>'<article class="pack-card'+(p.recommended?' recommended':'')+'">'+(p.recommended?'<span class="pack-tag">الباقة المقترحة</span>':'')+'<h3>'+E(p.name)+'</h3>'+
    (R.present(p.description)?'<p class="package-description">'+E(p.description)+'</p>':'')+(R.present(p.duration)?'<p class="package-duration">المدة التقريبية: '+E(p.duration)+'</p>':'')+
@@ -62,7 +116,7 @@
  function setFilter(){
   const raw=location.hash.match(/^#work\/(.+)$/)?.[1]||new URLSearchParams(location.search).get('filter');
   let val='';try{val=decodeURIComponent(raw||'');}catch{}
-  active=currentId(val);renderWork();
+  active=currentId(val);shown=PAGE;renderWork();
  }
  const drawer=q('navDrawer'),menu=q('mobileNav');
  function toggleDrawer(open){
@@ -111,7 +165,9 @@
   const hash=location.hash.slice(1);
   const map={hero:'home',about:'process','faq-2':'faq',team:q('proof')?.hidden?'process':'proof'};
   const alias=Object.hasOwn(map,hash)?map[hash]:'';
-  const dest=alias||(hash.startsWith('work/')?'work':hash.startsWith('contact?')?'contact':'');
+  // Old home filter links (#work/labels) now live on /work/?filter=.
+  if(hash.startsWith('work/')){const f=hash.slice(5);location.replace('/work/'+(f?'?filter='+encodeURIComponent((()=>{try{return decodeURIComponent(f);}catch{return '';}})()):''));return;}
+  const dest=alias||(hash.startsWith('contact?')?'contact':'');
   if(!dest||q(dest)?.hidden)return;
   if(alias) history.replaceState(history.state,'','#'+dest);
   requestAnimationFrame(()=>q(dest)?.scrollIntoView({block:'start',behavior:'instant'}));
@@ -183,5 +239,8 @@
   });
   send.disabled=false;update();
  }
+ // Mobile action bar steps aside while the contact form is on screen (CSS also hides it while a dialog is open).
+ const contactSection=q('contact');
+ if(q('stickyBar')&&contactSection&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>document.body.classList.toggle('kh-at-contact',e.isIntersecting),{rootMargin:'0px 0px -25% 0px'}).observe(contactSection);
  R.load().then(value=>{model=value;setFilter();renderHome();setPackages();legacyHash();if(contact)contact.elements.package.dispatchEvent(new Event('change'));});
 })();

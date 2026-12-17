@@ -1,0 +1,32 @@
+/* Kiwi4art theme 2026-12: shared tokens and motion. Loaded after style.css, round3.css, launch.css. */
+:root{
+ --kw-green:#8ec53c;--kw-green-soft:#c3e38f;--kw-ink:#22231f;--kw-forest:#1d2a16;--kw-muted:#55564d;
+ --kw-paper:#faf9f6;--kw-card:#fff;--kw-line:#e6e5dd;--kw-tint:#edf2e2;
+ --kw-radius-lg:28px;--kw-radius-md:22px;--kw-radius-sm:16px;
+ --kw-shadow:0 30px 60px -24px rgba(34,35,31,.35);--kw-shadow-sm:0 12px 30px -14px rgba(34,35,31,.3);
+ --kw-ease:cubic-bezier(.2,.7,.2,1)
+}
+/* Soft kiwi glow + dot texture: decorative, CSS only (0 KB of images). */
+.kw-glow{position:relative;isolation:isolate}
+.kw-glow::before{content:"";position:absolute;z-index:-1;inset:-10% auto auto -12%;width:min(620px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(142,197,60,.32),rgba(142,197,60,0));pointer-events:none}
+.kw-dots{background-image:radial-gradient(rgba(34,35,31,.07) 1px,transparent 1px);background-size:22px 22px}
+.kw-mark{background:linear-gradient(transparent 62%,var(--kw-green-soft) 62%);padding-inline:.06em}
+/* Reveal on scroll: pure CSS scroll-driven animation, only where supported and motion is allowed. */
+@keyframes kw-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes kw-float{0%,100%{transform:translateY(0) rotate(var(--kw-r,0deg))}50%{transform:translateY(-10px) rotate(var(--kw-r,0deg))}}
+@keyframes kw-marquee{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .kw-reveal{animation:kw-rise 1ms linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 0% entry 35%}
+ }
+ .kw-float{animation:kw-float 7s ease-in-out infinite}
+ .kw-float:nth-child(2){animation-delay:-2.5s}.kw-float:nth-child(3){animation-delay:-5s}
+ .kw-marquee-track{animation:kw-marquee 32s linear infinite}
+ .kw-zoom img{transition:transform .6s var(--kw-ease)}
+ .kw-zoom:hover img,.kw-zoom:focus-visible img{transform:scale(1.04)}
+}
+/* Image placeholder: the element's own background colour shows until the image arrives. */
+.kw-ph{background-color:var(--ph,#ece9df)}
+.kw-ph img{opacity:1;transition:opacity .35s ease}
+.kw-ph img[data-loading]{opacity:0}
+@media (prefers-reduced-motion:reduce){.kw-ph img{transition:none}}

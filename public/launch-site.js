@@ -31,11 +31,25 @@
  }
  const pictureTag=(p,opts)=>picture(p)?R.img(picture(p),opts.alt||'',{eager:!!opts.eager,sizes:opts.sizes,attributes:'width="960" height="1200"'}):'';
  // One card style for home and /work/: image fills the box, text sits on a dark gradient.
+ // Video projects: the card plays its first reel muted and looping while it is on screen (not on slow links or with reduced motion).
+ const cardVideo=p=>{
+  if(p.category!=='social')return '';
+  const v=R.videoSrc(R.gallery(p).find(m=>m.video)?.video);
+  return v?'<video class="kh-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="'+E(v)+'"></video>':'';
+ };
+ let vidWatch;
+ function cardVideos(){
+  if(R.slowNet()||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  vidWatch??=new IntersectionObserver(es=>{for(const e of es){const v=e.target;
+   if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.addEventListener('playing',()=>v.classList.add('is-on'),{once:true});}v.play().catch(()=>{});}
+   else v.pause();}},{threshold:.35});
+  document.querySelectorAll('video.kh-vid:not([data-watched])').forEach(v=>{v.dataset.watched='';vidWatch.observe(v);});
+ }
  function tile(p,{cls='kh-card',eager=false,sizes='(max-width: 767px) 270px, (max-width: 1100px) 31vw, 400px',feature=false,hidden=false}={}){
   const caseLink=p.category==='labels',[brand,rest]=splitTitle(p.title);
   const chips=feature?String(p.caseStudy?.services||'').split(/[،,]/).map(x=>x.trim()).filter(R.present).slice(0,3):[];
   const open=caseLink?'<a href="'+E(R.caseHref(p))+'"':'<button type="button" data-detail="'+E(p.id)+'"';
-  return open+' class="'+cls+' kw-zoom"'+(hidden?' hidden':'')+'><span class="kh-media'+(eager?'':' kw-ph')+'">'+pictureTag(p,{eager,sizes})+'</span><span class="kh-body">'+
+  return open+' class="'+cls+' kw-zoom"'+(hidden?' hidden':'')+'><span class="kh-media'+(eager?'':' kw-ph')+'">'+pictureTag(p,{eager,sizes})+cardVideo(p)+'</span><span class="kh-body">'+
    '<span class="kh-cat">'+E(categoryName(p.category))+'</span><strong class="kh-brand"><bdi>'+E(brand)+'</bdi></strong>'+(rest?'<span class="kh-sub">'+E(rest)+'</span>':'')+
    (chips.length?'<span class="kh-chips">'+chips.map(c=>'<span>'+E(c)+'</span>').join('')+'</span>':'')+
    '<span class="kh-go">'+(caseLink?(feature?'اقرأ القصة':'اقرأ دراسة الحالة'):'شوف التفاصيل')+'</span></span>'+(caseLink?'</a>':'</button>');
@@ -57,7 +71,7 @@
   q('filters').innerHTML=[{id:'all',name:'الكل'},...model.categories.filter(c=>totals.get(c.id))].map(c=>'<button class="pill" data-filter="'+E(c.id)+'" aria-pressed="'+(active===c.id)+'">'+E(c.name)+' <span class="pill-count">'+count.format(c.id==='all'?projects.length:totals.get(c.id))+'</span></button>').join('');
   if(prev)q('filters').querySelector('[data-filter="'+CSS.escape(prev)+'"]')?.focus({preventScroll:true});
   const list=ordered(projects.filter(p=>active==='all'||p.category===active));
-  q('cards').innerHTML=list.map((p,i)=>tile(p,{eager:i===0,hidden:i>=shown,sizes:'(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 46vw, 400px'})).join('');
+  q('cards').innerHTML=list.map((p,i)=>tile(p,{eager:i===0,hidden:i>=shown,sizes:'(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 46vw, 400px'})).join('');cardVideos();
   const more=q('loadMore');
   if(more){more.hidden=list.length<=shown;more.textContent='حمّل أكتر ('+count.format(Math.max(0,list.length-shown))+')';}
   if(!projects.length)q('cards').innerHTML=emptyWork;
@@ -98,7 +112,7 @@
   // Work: one featured story, three cards, then a link to everything.
   q('work').hidden=!projects.length;
   q('workFeature').innerHTML=featured?tile(featured,{cls:'kh-feature kw-reveal',feature:true,sizes:'(max-width: 767px) 100vw, 94vw'}):'';
-  q('workRow').innerHTML=rest.slice(0,3).map(p=>tile(p)).join('');
+  q('workRow').innerHTML=rest.slice(0,3).map(p=>tile(p)).join('');cardVideos();
   q('workAll').textContent='كل الأعمال ('+count.format(projects.length)+') ←';
   q('packages').hidden=!model.packs.length;
   q('packageCards').innerHTML=model.packs.map(p=>'<article class="pack-card'+(p.recommended?' recommended':'')+'">'+(p.recommended?'<span class="pack-tag">الباقة المقترحة</span>':'')+'<h3>'+E(p.name)+'</h3>'+

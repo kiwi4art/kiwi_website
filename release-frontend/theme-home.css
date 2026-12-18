@@ -228,3 +228,7 @@
  .kh-feature .kh-media img{object-position:50% 50%}
  .kh-feature .kh-body{position:relative;inset:auto;width:auto;padding:1.1rem 1.25rem 1.35rem;background:var(--kw-forest);text-shadow:none}
 }
+/* Video cards: the reel fades in over the poster once it actually plays. */
+.kh-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.kh-vid.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.kh-vid{display:none}}
